@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06182a">
+  <meta name="description" content="A family-friendly trivia game with questions across all kinds of topics.">
+  <title>Trivia Night | Abdullah Rayees</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=2">
+  <style>
+    :root{--navy:#06182a;--navy2:#0c2941;--ivory:#f8f3e9;--champagne:#eee4d2;--gold:#b89558;--gold-light:#d8bf8f;--sage:#66806a;--sage-light:#a5b9a0;--ink:#102438;--muted:#66717b;--line:rgba(6,24,42,.16);--serif:"Iowan Old Style",Baskerville,"Baskerville Old Face",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+    *{box-sizing:border-box}html{min-width:320px;background:var(--ivory);scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button{font:inherit}button:focus-visible,input:focus-visible+label{outline:3px solid var(--sage);outline-offset:3px}a{color:inherit}.site-header{height:76px;padding:0 clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:var(--ivory)}.brand{display:flex;align-items:center;gap:13px;text-decoration:none}.brand img{width:34px;height:30px;object-fit:contain;filter:brightness(0) invert(1)}.brand span{font-size:12px;letter-spacing:.11em;text-transform:uppercase}.header-note{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light)}
+    .hero{position:relative;overflow:hidden;padding:clamp(58px,9vw,112px) 24px clamp(62px,8vw,100px);color:var(--ivory);background:var(--navy);text-align:center}.hero:before{content:"";position:absolute;left:50%;top:0;width:min(740px,90vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--sage),transparent);opacity:.75}.eyebrow{margin:0 0 18px;color:var(--sage-light);font-size:11px;letter-spacing:.18em;text-transform:uppercase}.hero h1{margin:0;font:400 clamp(52px,9vw,104px)/.95 var(--serif);letter-spacing:-.055em}.hero h1 span{color:var(--gold-light)}.hero p{max-width:500px;margin:22px auto 0;color:rgba(248,243,233,.72);font-size:15px;line-height:1.6}
+    main{min-height:calc(100vh - 76px);background:var(--ivory)}.game-wrap{width:min(100% - 36px,960px);margin:0 auto;padding:clamp(30px,5vw,62px) 0 76px}.setup,.game,.result{background:#fffdf8;border:1px solid var(--line);box-shadow:0 18px 50px rgba(6,24,42,.07)}.setup{padding:clamp(24px,5vw,48px)}.setup-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:25px;border-bottom:1px solid var(--line)}.setup-heading h2,.result h2{margin:0;font:400 clamp(32px,5vw,48px)/1 var(--serif);letter-spacing:-.04em}.best-record{color:var(--muted);font-size:12px;white-space:nowrap}.best-record strong{display:block;margin-top:5px;color:var(--navy);font:400 24px var(--serif)}.setup-label{margin:27px 0 13px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}.length-options{display:flex;flex-wrap:wrap;gap:8px}.length-option input,.category-option input{position:absolute;opacity:0;pointer-events:none}.length-option label{display:block;min-width:60px;padding:11px 16px;border:1px solid var(--line);color:var(--navy);text-align:center;cursor:pointer;transition:background .18s,color .18s,border-color .18s}.length-option input:checked+label{border-color:var(--navy);background:var(--navy);color:var(--ivory)}.length-option label:hover,.category-option label:hover{border-color:var(--sage)}.category-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:30px}.category-head .setup-label{margin:0}.text-button{padding:5px 0;border:0;background:none;color:var(--sage);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.category-option label{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);cursor:pointer;font-size:13px;transition:border-color .18s,background .18s}.category-option label:before{content:"";width:14px;height:14px;flex:none;border:1px solid #9ba2a5;background:#fff}.category-option input:checked+label{background:rgba(102,128,106,.09);border-color:rgba(102,128,106,.55)}.category-option input:checked+label:before{border-color:var(--sage);background:var(--sage);box-shadow:inset 0 0 0 3px #fff}.setup-actions{display:flex;align-items:center;gap:16px;margin-top:30px}.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 26px;border:0;background:var(--navy);color:var(--ivory);font-weight:600;cursor:pointer;transition:background .2s,transform .2s}.primary-button:hover{background:var(--navy2);transform:translateY(-1px)}.primary-button .arrow{color:var(--gold-light);font-size:20px}.setup-note{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+    .game{display:none;padding:clamp(22px,5vw,42px)}.game.active,.result.active{display:block}.game-top{display:flex;justify-content:space-between;gap:20px;align-items:center}.category-tag{display:inline-flex;align-items:center;gap:9px;color:var(--sage);font-size:11px;letter-spacing:.13em;text-transform:uppercase}.category-tag:before{content:"";width:19px;height:1px;background:var(--sage)}.score-readout{color:var(--muted);font-size:13px}.score-readout strong{color:var(--navy)}.progress-meta{display:flex;justify-content:space-between;margin:29px 0 9px;color:var(--muted);font-size:12px}.progress-track{height:3px;background:rgba(6,24,42,.1)}.progress-fill{width:0;height:100%;background:var(--sage);transition:width .25s ease}.question{max-width:760px;min-height:124px;margin:38px 0 26px;font:400 clamp(28px,5vw,45px)/1.12 var(--serif);letter-spacing:-.035em}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{display:flex;align-items:center;gap:13px;min-height:62px;padding:14px 16px;border:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .16s,border-color .16s,color .16s}.answer:hover:not(:disabled){border-color:var(--navy);background:rgba(6,24,42,.035)}.answer:disabled{cursor:default}.answer-letter{display:grid;place-items:center;width:27px;height:27px;flex:none;border:1px solid rgba(6,24,42,.2);border-radius:50%;color:var(--muted);font:12px var(--sans)}.answer.correct{border-color:var(--sage);background:rgba(102,128,106,.11)}.answer.correct .answer-letter{border-color:var(--sage);background:var(--sage);color:#fff}.answer.incorrect{border-color:#b8754f;background:rgba(184,117,79,.1)}.answer.hidden-choice{visibility:hidden;pointer-events:none}.lifelines{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.lifeline{padding:9px 13px;border:1px solid var(--line);background:transparent;color:var(--navy);font-size:12px;cursor:pointer}.lifeline:hover:not(:disabled){border-color:var(--sage);color:var(--sage)}.lifeline:disabled{opacity:.45;cursor:default}.hint-box,.feedback{display:none;margin-top:16px;padding:14px 16px;font-size:13px;line-height:1.5}.hint-box.show{display:block;background:rgba(184,149,88,.12);color:#654d25}.feedback.show{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(102,128,106,.1)}.feedback.wrong{background:rgba(184,117,79,.1)}.feedback-message{margin:0}.next-button{flex:none;padding:10px 14px;border:0;background:var(--navy);color:var(--ivory);cursor:pointer}.result{display:none;padding:clamp(26px,5vw,52px);text-align:center}.result.active{display:block}.result-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 24px;border:1px solid rgba(102,128,106,.5);border-radius:50%;color:var(--sage);font:28px var(--serif)}.result-kicker{margin:0 0 12px;color:var(--sage);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.result h2{margin-bottom:14px}.final-score{margin:19px 0 5px;color:var(--navy);font:400 clamp(52px,9vw,82px)/1 var(--serif)}.result-detail{margin:0 auto 25px;color:var(--muted);font-size:14px}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.secondary-button{min-height:50px;padding:0 20px;border:1px solid var(--line);background:transparent;color:var(--navy);cursor:pointer}.secondary-button:hover{border-color:var(--sage);color:var(--sage)}.site-footer{padding:22px;text-align:center;background:var(--navy);color:rgba(248,243,233,.54);font-size:11px;letter-spacing:.08em}
+    @media(max-width:700px){.header-note{display:none}.site-header{height:64px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-heading{align-items:start}.best-record{font-size:11px}.best-record strong{font-size:20px}.question{min-height:0;margin-top:30px}.answers{grid-template-columns:1fr}.answer{min-height:55px}.feedback.show{align-items:flex-start;flex-direction:column}.next-button{align-self:flex-end}.setup-actions{align-items:flex-start;flex-direction:column}.primary-button{width:100%}}
+    @media(max-width:380px){.category-grid{grid-template-columns:1fr}.brand span{font-size:10px}.length-option label{min-width:54px;padding-inline:12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Abdullah Rayees home"><img src="../AR_mark_navy.svg" alt=""><span>Abdullah Rayees</span></a>
+    <span class="header-note">Trivia</span>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">A little bit of everything</p>
+    <h1 id="page-title">Trivia <span>Night</span></h1>
+    <p>Pick your topics, gather your people, and see what you know.</p>
+  </section>
+  <main>
+    <div class="game-wrap">
+      <section class="setup" id="setup" aria-labelledby="setup-title">
+        <div class="setup-heading">
+          <h2 id="setup-title">Set up your round</h2>
+          <div class="best-record">Best round<strong id="best-score">—</strong></div>
+        </div>
+        <p class="setup-label">How many questions?</p>
+        <div class="length-options" role="radiogroup" aria-label="Round length">
+          <span class="length-option"><input type="radio" name="roundLength" id="len10" value="10"><label for="len10">10</label></span>
+          <span class="length-option"><input type="radio" name="roundLength" id="len15" value="15"><label for="len15">15</label></span>
+          <span class="length-option"><input type="radio" name="roundLength" id="len25" value="25" checked><label for="len25">25</label></span>
+          <span class="length-option"><input type="radio" name="roundLength" id="len30" value="30"><label for="len30">30</label></span>
+          <span class="length-option"><input type="radio" name="roundLength" id="len50" value="50"><label for="len50">50</label></span>
+        </div>
+        <div class="category-head"><p class="setup-label">Choose your categories</p><button type="button" class="text-button" id="toggle-categories">Clear all</button></div>
+        <div class="category-grid" id="category-grid" aria-label="Trivia categories"></div>
+        <div class="setup-actions"><button type="button" class="primary-button" id="play-button">Play <span class="arrow" aria-hidden="true">→</span></button><p class="setup-note" id="setup-note">Your round will be shuffled from the selected topics.</p></div>
+      </section>
+
+      <section class="game" id="game" aria-live="polite" aria-label="Trivia question">
+        <div class="game-top"><span class="category-tag" id="question-category"></span><span class="score-readout">Score <strong id="score">0</strong></span></div>
+        <div class="progress-meta"><span id="question-count">Question 1 of 25</span><span id="streak-label">Ready?</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+        <h2 class="question" id="question-text"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="lifelines"><button type="button" class="lifeline" id="hint-button">Hint</button><button type="button" class="lifeline" id="fifty-button">50 / 50</button></div>
+        <div class="hint-box" id="hint-box" role="status"></div>
+        <div class="feedback" id="feedback" role="status"><p class="feedback-message" id="feedback-message"></p><button type="button" class="next-button" id="next-button">Next question →</button></div>
+      </section>
+
+      <section class="result" id="result" aria-live="polite" aria-labelledby="result-title">
+        <div class="result-mark" aria-hidden="true" id="result-mark">✓</div><p class="result-kicker">Round complete</p><h2 id="result-title">Nice playing.</h2>
+        <p class="final-score" id="final-score">0 / 25</p><p class="result-detail" id="result-detail"></p>
+        <div class="result-actions"><button type="button" class="primary-button" id="play-again">Play again <span class="arrow" aria-hidden="true">↻</span></button><button type="button" class="secondary-button" id="change-settings">Change categories</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">Trivia Night · Abdullah Rayees</footer>
+
+  <script>
+    /* Question format: [prompt, correct answer, wrong answer 1, wrong answer 2, wrong answer 3, hint]. */
+    const questionGroups = {
+      "Geography": [
+        ["What is the capital of Japan?","Tokyo","Kyoto","Osaka","Sapporo","It is Japan’s largest city."],
+        ["Which country is home to the city of Marrakech?","Morocco","Tunisia","Egypt","Jordan","It is in North Africa."],
+        ["What is the largest ocean on Earth?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean","It lies between Asia and the Americas."],
+        ["Which river flows through Egypt?","Nile","Amazon","Danube","Ganges","It is often called the world’s longest river."],
+        ["What is the capital of Canada?","Ottawa","Toronto","Vancouver","Montreal","It is in Ontario, but is not Toronto."],
+        ["Which country is shaped like a boot?","Italy","Greece","Portugal","Croatia","It includes Rome and Sicily."],
+        ["What is the smallest continent by land area?","Australia","Europe","Antarctica","South America","It is also a country."],
+        ["Which U.S. state is known as the Aloha State?","Hawaii","Alaska","Florida","California","It is an island chain in the Pacific."],
+        ["The city of Istanbul is in which country?","Turkey","Greece","Bulgaria","Lebanon","The country spans Europe and Asia."],
+        ["Which country has the maple leaf on its flag?","Canada","Austria","Denmark","Switzerland","Its capital is Ottawa."],
+        ["What is the capital of South Korea?","Seoul","Busan","Incheon","Jeju City","It is the country’s largest city."],
+        ["Which desert covers much of northern Africa?","Sahara","Gobi","Mojave","Atacama","It is the world’s largest hot desert."],
+        ["What is the capital of Argentina?","Buenos Aires","Santiago","Lima","Montevideo","Its name means “good airs.”"],
+        ["Which country is home to the ancient city of Petra?","Jordan","Iraq","Oman","Syria","The rock-carved site is sometimes called the Rose City."],
+        ["What is the capital of New Zealand?","Wellington","Auckland","Christchurch","Queenstown","It is at the southern end of the North Island."],
+        ["Which U.S. state has the Grand Canyon?","Arizona","Utah","Nevada","New Mexico","Phoenix is its capital."],
+        ["Mount Fuji is located in which country?","Japan","China","Nepal","Thailand","It is a famous volcanic mountain."],
+        ["What is the capital of Kenya?","Nairobi","Mombasa","Kampala","Addis Ababa","It is a major city in East Africa."],
+        ["Which European country is famous for windmills and tulips?","The Netherlands","Belgium","Sweden","Poland","Amsterdam is its capital."],
+        ["Which line circles Earth at 0 degrees latitude?","The Equator","The Prime Meridian","The Tropic of Cancer","The Arctic Circle","It divides the Northern and Southern Hemispheres."],
+        ["What is the capital of Iceland?","Reykjavik","Oslo","Helsinki","Tromsø","It is the world’s northernmost national capital."],
+        ["Which country contains the region of Transylvania?","Romania","Hungary","Serbia","Slovakia","The region is associated with Dracula stories."],
+        ["What is the capital of Peru?","Lima","Cusco","Quito","La Paz","It is on the country’s Pacific coast."],
+        ["Which African country has the most people?","Nigeria","South Africa","Kenya","Morocco","Lagos is one of its largest cities."],
+        ["Which sea separates Europe and Africa?","Mediterranean Sea","Caribbean Sea","Arabian Sea","Baltic Sea","It connects to the Atlantic through the Strait of Gibraltar."]
+      ],
+      "History": [
+        ["Which ancient civilization built the pyramids at Giza?","Ancient Egyptians","Ancient Romans","Ancient Greeks","The Maya","The pyramids stand near the Nile."],
+        ["Who was the first person to walk on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","John Glenn","He stepped onto the lunar surface in 1969."],
+        ["In which year did the Declaration of Independence get adopted in the United States?","1776","1492","1620","1812","The United States celebrates this year on July 4."],
+        ["Which ship carried the Pilgrims to North America in 1620?","Mayflower","Santa Maria","Endeavour","Beagle","Its name is also a flower."],
+        ["Who was the first president of the United States?","George Washington","John Adams","Thomas Jefferson","James Madison","His portrait appears on the one-dollar bill."],
+        ["The ancient city of Rome was built beside which river?","Tiber River","Nile River","Rhine River","Thames River","The river flows through central Italy."],
+        ["Which wall divided Berlin during the Cold War?","Berlin Wall","Hadrian’s Wall","Great Wall","Western Wall","It fell in 1989."],
+        ["Who was known as the Maid of Orléans?","Joan of Arc","Marie Curie","Eleanor of Aquitaine","Catherine the Great","She became a French national heroine."],
+        ["Which civilization used hieroglyphs?","Ancient Egyptians","Vikings","Incas","Phoenicians","Their writing included picture-like symbols."],
+        ["The Renaissance began in which European country?","Italy","France","England","Germany","Florence was one of its important centers."],
+        ["Who was the first woman to fly solo across the Atlantic Ocean?","Amelia Earhart","Bessie Coleman","Harriet Quimby","Sally Ride","She disappeared during a 1937 flight."],
+        ["Which empire built the Colosseum?","Roman Empire","Mongol Empire","Ottoman Empire","Mughal Empire","The structure is in Rome."],
+        ["What was the name of the writing system used in ancient Mesopotamia?","Cuneiform","Braille","Morse code","Runes","It was pressed into clay tablets."],
+        ["Who was the first emperor of China?","Qin Shi Huang","Kublai Khan","Sun Yat-sen","Confucius","His tomb is guarded by the Terracotta Army."],
+        ["The Magna Carta was first issued in which country?","England","Spain","Italy","Scotland","It was sealed in 1215."],
+        ["Which explorer’s 1492 voyage reached the Caribbean?","Christopher Columbus","Ferdinand Magellan","James Cook","Vasco da Gama","His voyage was sponsored by Spain."],
+        ["What was the name of the trade route linking China with the Mediterranean?","Silk Road","Spice Route","Amber Road","Royal Road","Silk was one of its famous goods."],
+        ["Who led India’s nonviolent independence movement?","Mahatma Gandhi","Jawaharlal Nehru","Rabindranath Tagore","Subhas Chandra Bose","He was often called Bapu."],
+        ["Which city was buried by the eruption of Mount Vesuvius in 79 CE?","Pompeii","Athens","Carthage","Sparta","Its ruins were preserved under volcanic ash."],
+        ["What was the name of the first artificial satellite?","Sputnik 1","Voyager 1","Apollo 11","Explorer 6","The Soviet Union launched it in 1957."],
+        ["Who was the Egyptian queen associated with Julius Caesar and Mark Antony?","Cleopatra","Nefertiti","Hatshepsut","Isis","She was the last active ruler of the Ptolemaic Kingdom."],
+        ["Which document begins with “We the People”?","U.S. Constitution","Declaration of Independence","Bill of Rights","Emancipation Proclamation","It is the founding framework of the U.S. government."],
+        ["What was the name of the Viking explorer who reached North America around 1000 CE?","Leif Erikson","Erik the Red","Harald Hardrada","Ragnar Lodbrok","His father was Erik the Red."],
+        ["Which ancient Greek city is often called the birthplace of democracy?","Athens","Sparta","Corinth","Thebes","It was home to the Parthenon."],
+        ["Which U.S. president issued the Emancipation Proclamation?","Abraham Lincoln","Ulysses S. Grant","Theodore Roosevelt","Andrew Jackson","He led the country during the Civil War."]
+      ],
+      "Science & Nature": [
+        ["What gas do plants absorb from the air during photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen","Plants use it along with water and sunlight."],
+        ["What is the hardest natural substance on Earth?","Diamond","Quartz","Granite","Iron","It is made of carbon."],
+        ["How many legs does a spider have?","Eight","Six","Ten","Twelve","It is an arachnid, not an insect."],
+        ["What is the largest mammal on Earth?","Blue whale","African elephant","Giraffe","Hippopotamus","It lives in the ocean."],
+        ["What is the center of an atom called?","Nucleus","Electron","Molecule","Cell","It contains protons and neutrons."],
+        ["Which part of a plant usually absorbs water from soil?","Roots","Leaves","Flowers","Fruit","They are usually underground."],
+        ["What is the boiling point of water at sea level in Celsius?","100°C","0°C","50°C","212°C","This is also 212 degrees Fahrenheit."],
+        ["Which blood cells help carry oxygen around the body?","Red blood cells","White blood cells","Platelets","Stem cells","They contain hemoglobin."],
+        ["What force pulls objects toward Earth?","Gravity","Magnetism","Friction","Electricity","It keeps us on the ground."],
+        ["What is the process called when a caterpillar becomes a butterfly?","Metamorphosis","Migration","Germination","Pollination","It includes major changes in body form."],
+        ["Which vitamin can the body make with help from sunlight?","Vitamin D","Vitamin C","Vitamin B12","Vitamin K","It supports healthy bones."],
+        ["What is the largest organ of the human body?","Skin","Liver","Heart","Lung","It covers and protects the body."],
+        ["Which animal is a marsupial?","Kangaroo","Panda","Wolf","Dolphin","Its young develops in a pouch."],
+        ["What do bees collect from flowers to make honey?","Nectar","Sap","Seeds","Pollen only","It is the sweet liquid inside flowers."],
+        ["What is the chemical symbol for gold?","Au","Ag","Fe","Go","Its symbol comes from the Latin word aurum."],
+        ["Which planet is known for its prominent rings?","Saturn","Mars","Venus","Mercury","It is a gas giant."],
+        ["What is the main gas in Earth’s atmosphere?","Nitrogen","Oxygen","Carbon dioxide","Argon","It makes up about 78 percent of the air."],
+        ["What is the name for animals that are active at night?","Nocturnal","Diurnal","Aquatic","Domestic","Owls are a familiar example."],
+        ["Which part of the human body pumps blood?","Heart","Liver","Stomach","Kidney","It beats continuously."],
+        ["What do you call a scientist who studies fossils?","Paleontologist","Meteorologist","Astronomer","Botanist","They study remains of ancient life."],
+        ["What type of rock forms when molten rock cools?","Igneous","Sedimentary","Metamorphic","Limestone","The word relates to fire."],
+        ["What is the fastest land animal?","Cheetah","Lion","Horse","Ostrich","It can sprint very quickly over short distances."],
+        ["Which ocean animal has three hearts?","Octopus","Shark","Sea turtle","Dolphin","Two hearts pump blood to its gills."],
+        ["What is the name for a baby frog?","Tadpole","Cygnet","Cub","Joey","It starts life in water with a tail."],
+        ["Which nutrient is the body’s main quick source of energy?","Carbohydrates","Vitamins","Water","Minerals","Bread and rice are common sources."]
+      ],
+      "Space": [
+        ["Which planet is closest to the Sun?","Mercury","Venus","Earth","Mars","It is also the smallest planet in our solar system."],
+        ["What is the name of our galaxy?","Milky Way","Andromeda","Whirlpool","Sombrero","Our solar system is inside it."],
+        ["Which planet is nicknamed the Red Planet?","Mars","Jupiter","Neptune","Venus","Iron-rich dust gives it a reddish look."],
+        ["What is the name of the star at the center of our solar system?","The Sun","Sirius","Polaris","Betelgeuse","Earth orbits around it."],
+        ["How many planets are in our solar system?","Eight","Seven","Nine","Ten","Pluto is classified as a dwarf planet."],
+        ["What is Earth’s natural satellite?","The Moon","Phobos","Europa","Titan","It takes about a month to orbit Earth."],
+        ["Which planet is the largest in our solar system?","Jupiter","Saturn","Neptune","Earth","The Great Red Spot is on this planet."],
+        ["What does a light-year measure?","Distance","Time","Brightness","Temperature","It is how far light travels in a year."],
+        ["Which planet is famous for its blue color and strong winds?","Neptune","Mars","Mercury","Venus","It is the farthest recognized planet from the Sun."],
+        ["What do astronauts wear to survive outside a spacecraft?","Spacesuit","Wetsuit","Hazmat suit","Flight jacket","It provides oxygen and temperature protection."],
+        ["What was the name of the first human-made object to orbit Earth?","Sputnik 1","Apollo 8","Voyager 2","Luna 2","It was launched in 1957."],
+        ["Which planet is sometimes called Earth’s twin because of its similar size?","Venus","Mars","Mercury","Uranus","It is the second planet from the Sun."],
+        ["What do we call a rocky object that enters Earth’s atmosphere and glows?","Meteor","Comet","Asteroid belt","Moonlet","People often call it a shooting star."],
+        ["Which space telescope launched in 1990 and orbits Earth?","Hubble Space Telescope","James Webb Space Telescope","Kepler Telescope","Chandra X-ray Observatory","It shares its name with an astronomer."],
+        ["What is the name of the force that keeps planets in orbit around the Sun?","Gravity","Friction","Sound","Static electricity","It attracts objects with mass."],
+        ["Which planet spins on its side?","Uranus","Earth","Mercury","Mars","Its extreme tilt gives it unusual seasons."],
+        ["What is a group of stars forming a recognized pattern called?","Constellation","Galaxy cluster","Nebula","Orbit","Orion is one example."],
+        ["What is the name of the first person in space?","Yuri Gagarin","Neil Armstrong","John Glenn","Alan Shepard","The Soviet cosmonaut flew in 1961."],
+        ["Which planet has the Great Red Spot?","Jupiter","Saturn","Neptune","Mars","The spot is a giant storm."],
+        ["What is the name of the path an object follows around another object in space?","Orbit","Axis","Eclipse","Crater","Earth follows one around the Sun."]
+      ],
+      "Food": [
+        ["What is the main ingredient in guacamole?","Avocado","Cucumber","Green peas","Zucchini","It is a creamy green fruit."],
+        ["Which country is most associated with the dish sushi?","Japan","Mexico","India","Greece","It often includes vinegared rice."],
+        ["What type of pastry is used to make a traditional croissant?","Puff pastry","Shortcrust pastry","Phyllo only","Choux pastry","It has many buttery layers."],
+        ["Which spice gives many curries a bright yellow color?","Turmeric","Cinnamon","Paprika","Nutmeg","It is also used in some teas."],
+        ["What is the main ingredient in hummus?","Chickpeas","Lentils","Black beans","Peanuts","Tahini is often mixed in too."],
+        ["Which fruit is dried to make a prune?","Plum","Apricot","Pear","Grape","It is usually dark purple."],
+        ["What is tofu traditionally made from?","Soybeans","Rice","Oats","Potatoes","It is a plant-based protein."],
+        ["Which grain is traditionally used to make risotto?","Arborio rice","Quinoa","Barley","Couscous","The rice becomes creamy as it cooks."],
+        ["What is the primary ingredient in traditional pesto?","Basil","Spinach","Parsley","Mint","It is blended with olive oil and often pine nuts."],
+        ["Which country is known for inventing pizza as we know it today?","Italy","France","Turkey","United States","Naples is especially associated with it."],
+        ["What kind of food is kimchi?","Fermented vegetables","Sweet pastry","Rice noodle soup","Grilled meat","Cabbage is a common base."],
+        ["Which fruit is known for having its seeds on the outside?","Strawberry","Raspberry","Blueberry","Blackberry","Its tiny surface dots are called achenes."],
+        ["What is the main ingredient in falafel?","Chickpeas","Potatoes","Corn","Tofu","The mixture is often formed into balls or patties."],
+        ["Which herb is traditionally used in a mint julep?","Mint","Basil","Rosemary","Dill","It gives the drink its name."],
+        ["What is miso made from?","Fermented soybeans","Coconut milk","Wheat flour","Roasted peanuts","It is often used in Japanese soup."],
+        ["Which fruit is used to make traditional marmalade?","Orange","Apple","Banana","Watermelon","The peel is usually included."],
+        ["What is the name of the Japanese noodle made from buckwheat?","Soba","Udon","Ramen","Somen","Its name is also the Japanese word for buckwheat."],
+        ["Which cheese is traditionally used in a Greek salad?","Feta","Brie","Gouda","Cheddar","It is a salty white cheese."],
+        ["What is the main ingredient in a meringue?","Egg whites","Cream cheese","Butter","Yogurt","They are whipped with sugar."],
+        ["Which nut is used to make marzipan?","Almond","Cashew","Pistachio","Walnut","It is ground and mixed with sugar." ]
+      ],
+      "Sports": [
+        ["How many players from one team are on the court in basketball?","Five","Six","Seven","Four","This count includes the player with the ball."],
+        ["In soccer, what is it called when a player scores three goals in one match?","Hat trick","Grand slam","Triple play","Three-pointer","The phrase is also used in other sports."],
+        ["How many rings are on the Olympic symbol?","Five","Four","Six","Seven","They are linked together."],
+        ["Which sport uses a shuttlecock?","Badminton","Tennis","Squash","Table tennis","Players hit it over a net with rackets."],
+        ["What is the official distance of a marathon?","26.2 miles","13.1 miles","20 miles","30 miles","It is about 42.195 kilometers."],
+        ["In baseball, how many strikes usually make an out?","Three","Two","Four","Five","It is part of the phrase “three strikes.”"],
+        ["Which sport is played at Wimbledon?","Tennis","Cricket","Golf","Rugby","It is one of the sport’s major championships."],
+        ["What color jersey does the leader of the Tour de France wear?","Yellow","Green","Red","White","The jersey is called the maillot jaune."],
+        ["In bowling, what is it called when all ten pins fall on the first roll?","Strike","Spare","Split","Turkey","It is the best result for one frame."],
+        ["Which sport features a pommel horse?","Gymnastics","Fencing","Wrestling","Track and field","It is one of the men’s artistic events."],
+        ["How many points is a touchdown worth in American football before the extra point?","Six","Three","Seven","Five","The scoring play crosses into the end zone."],
+        ["What is the center of a target in archery commonly called?","Bullseye","Home plate","Goal line","Red zone","Hitting it earns the highest score."],
+        ["Which sport uses the terms birdie and eagle?","Golf","Tennis","Hockey","Soccer","Both terms mean finishing under par."],
+        ["In volleyball, how many times may a team touch the ball before sending it over the net?","Three","Two","Four","Five","A block usually does not count as one of these touches."],
+        ["Which country hosted the first modern Olympic Games in 1896?","Greece","France","Italy","United Kingdom","The games were held in Athens."],
+        ["What is the name of the area where a boxer competes?","Ring","Court","Pitch","Track","Despite the name, it is square."],
+        ["In ice hockey, what object do players try to shoot into the goal?","Puck","Ball","Shuttlecock","Disc golf basket","It is a small hard rubber disk."],
+        ["Which sport is associated with the Stanley Cup?","Ice hockey","Basketball","Baseball","American football","It is awarded in the NHL."],
+        ["How many bases are on a baseball diamond, including home plate?","Four","Three","Five","Six","Players run around them to score."],
+        ["Which sport combines swimming, cycling, and running?","Triathlon","Pentathlon","Decathlon","Biathlon","The name hints at the number of events."]
+      ],
+      "Movies & TV": [
+        ["What is the name of the cowboy toy in Toy Story?","Woody","Buzz Lightyear","Rex","Andy","He wears a hat and has a pull string."],
+        ["Which movie features the song “Let It Go”?","Frozen","Moana","Tangled","Encanto","Elsa sings it."],
+        ["What is the name of the school attended by Harry Potter?","Hogwarts","Beauxbatons","Durmstrang","Ilvermorny","It has four houses."],
+        ["In Finding Nemo, what kind of fish is Nemo?","Clownfish","Blue tang","Goldfish","Pufferfish","His father is Marlin."],
+        ["What is the name of the kingdom in the movie Black Panther?","Wakanda","Genovia","Arendelle","Agrabah","It is a fictional African nation."],
+        ["Which TV family lives at 742 Evergreen Terrace?","The Simpsons","The Griffins","The Belchers","The Flintstones","Their first names include Homer and Marge."],
+        ["What is the name of the snowman in Frozen?","Olaf","Sven","Kristoff","Hans","He loves warm hugs."],
+        ["Which animated film features a rat who dreams of becoming a chef?","Ratatouille","Up","Cars","WALL-E","The story takes place in Paris."],
+        ["What is the name of the friendly alien in E.T.?","E.T.","Yoda","Stitch","Groot","He wants to phone home."],
+        ["In The Lion King, what is Simba’s father’s name?","Mufasa","Scar","Rafiki","Zazu","He is the king at the start of the story."],
+        ["Which superhero is also known as the Man of Steel?","Superman","Batman","Spider-Man","Iron Man","His home planet is Krypton."],
+        ["What is the name of the coffee shop in Friends?","Central Perk","Monk’s Café","Luke’s Diner","The Peach Pit","The friends often sit on its orange couch."],
+        ["Which movie has a robot named WALL-E?","WALL-E","Big Hero 6","Robots","The Iron Giant","He cleans up Earth in the future."],
+        ["What is the name of the princess in The Princess and the Frog?","Tiana","Ariel","Belle","Jasmine","She dreams of opening a restaurant in New Orleans."],
+        ["In Star Wars, what color is Yoda’s lightsaber?","Green","Blue","Red","Purple","It matches the color often linked with Jedi."],
+        ["Which movie features a magical nanny named Mary Poppins?","Mary Poppins","Matilda","Annie","The Sound of Music","She arrives with an umbrella."],
+        ["What is the name of the family in Encanto?","Madrigal","Garcia","Rivera","Buendía","Mirabel is one of its members."],
+        ["In Jurassic Park, what kind of animal is the T. rex?","Dinosaur","Dragon","Giant lizard","Mammoth","Its full name is Tyrannosaurus rex."],
+        ["Which animated series features a sponge living in a pineapple?","SpongeBob SquarePants","The Amazing World of Gumball","Adventure Time","Phineas and Ferb","His home is in Bikini Bottom."],
+        ["What is the name of the kingdom in Frozen?","Arendelle","Corona","Atlantica","DunBroch","Elsa and Anna are its royal sisters."],
+        ["Which actor played Jack in the 1997 film Titanic?","Leonardo DiCaprio","Tom Hanks","Brad Pitt","Matt Damon","He also starred in The Revenant."],
+        ["What is the name of the wizard in The Lord of the Rings who wears grey?","Gandalf","Saruman","Radagast","Elrond","He returns as the White after facing the Balrog."],
+        ["Which movie follows a young lion named Simba?","The Lion King","Madagascar","Bambi","The Jungle Book","Its songs include “Hakuna Matata.”"],
+        ["What is the name of the superhero team that includes Iron Man and Thor?","The Avengers","The Fantastic Four","The Incredibles","The X-Men","They protect Earth in Marvel stories."],
+        ["In Paddington, what kind of animal is Paddington?","Bear","Fox","Rabbit","Dog","He comes from Peru and loves marmalade."]
+      ],
+      "Music": [
+        ["How many strings does a standard guitar usually have?","Six","Four","Five","Eight","Many popular songs use this instrument."],
+        ["Which singer is known as the “Queen of Pop”?","Madonna","Adele","Beyoncé","Diana Ross","Her hits include “Like a Prayer.”"],
+        ["Which instrument has black and white keys?","Piano","Violin","Flute","Drum kit","It can play both melody and chords."],
+        ["What is the name of the musical symbol that raises a note by a half step?","Sharp","Flat","Rest","Clef","It looks like this: ♯."],
+        ["Which band recorded “Here Comes the Sun”?","The Beatles","Queen","ABBA","The Beach Boys","George Harrison wrote the song."],
+        ["Which instrument is Yo-Yo Ma famous for playing?","Cello","Trumpet","Piano","Clarinet","It is a large string instrument held between the knees."],
+        ["Which singer released the album 1989?","Taylor Swift","Billie Eilish","Ariana Grande","Dua Lipa","The album includes “Shake It Off.”"],
+        ["What is the highest standard female singing voice?","Soprano","Alto","Tenor","Bass","It is often featured in opera melodies."],
+        ["Which country is the birthplace of reggae music?","Jamaica","Brazil","Cuba","Ireland","Bob Marley was born there."],
+        ["What do you call a song performed by one person alone?","Solo","Duet","Trio","Chorus","The word means “alone” in Italian."],
+        ["Which singer is famous for the song “What a Wonderful World”?","Louis Armstrong","Frank Sinatra","Nat King Cole","Ray Charles","He was also a famous jazz trumpeter."],
+        ["How many musicians are in a quartet?","Four","Two","Three","Five","The prefix “quad” is a clue."],
+        ["Which instrument is usually played with a bow?","Violin","Trumpet","Flute","Saxophone","It has four strings."],
+        ["Which composer wrote The Four Seasons?","Antonio Vivaldi","Ludwig van Beethoven","Wolfgang Amadeus Mozart","Johann Sebastian Bach","He was an Italian composer."],
+        ["Which music genre is strongly associated with Nashville?","Country","Reggae","K-pop","Flamenco","The city is called Music City."],
+        ["What is the name for the repeated section of a song?","Chorus","Bridge","Intro","Outro","It usually contains the main hook."],
+        ["Which singer is known for the hit “Rolling in the Deep”?","Adele","Sia","Lorde","Shakira","She is a British singer-songwriter."],
+        ["What is the small guitar-like instrument from Hawaii called?","Ukulele","Mandolin","Banjo","Lute","Its name roughly means “jumping flea” in Hawaiian."],
+        ["Which group performed “Dancing Queen”?","ABBA","Queen","Bee Gees","The Supremes","The group came from Sweden."],
+        ["What is the term for the speed of a piece of music?","Tempo","Pitch","Harmony","Timbre","A metronome can help keep it steady."]
+      ],
+      "Books & Mythology": [
+        ["Who wrote the Harry Potter book series?","J.K. Rowling","Rick Riordan","Suzanne Collins","C.S. Lewis","The author is British."],
+        ["In Greek mythology, who is the god of the sea?","Poseidon","Zeus","Apollo","Ares","His Roman counterpart is Neptune."],
+        ["What is the name of the lion in The Chronicles of Narnia?","Aslan","Mufasa","Simba","Raja","He is a wise and powerful figure."],
+        ["Who wrote Charlotte’s Web?","E. B. White","Roald Dahl","Dr. Seuss","Beverly Cleary","The story features Wilbur and a spider."],
+        ["What is the name of the Greek hero who fought the Minotaur?","Theseus","Achilles","Hercules","Odysseus","Ariadne helped him navigate the labyrinth."],
+        ["Who wrote the play Romeo and Juliet?","William Shakespeare","Charles Dickens","Jane Austen","Oscar Wilde","He was an English playwright."],
+        ["What is the name of the hobbit who carries the Ring to Mordor?","Frodo Baggins","Bilbo Baggins","Samwise Gamgee","Peregrin Took","His uncle found the Ring before him."],
+        ["In Greek mythology, who flew too close to the Sun?","Icarus","Perseus","Orpheus","Theseus","His wings were made with wax and feathers."],
+        ["Who created the character Sherlock Holmes?","Arthur Conan Doyle","Agatha Christie","Edgar Allan Poe","J.R.R. Tolkien","The detective lives at 221B Baker Street."],
+        ["What kind of animal is the title character in The Jungle Book named Baloo?","Bear","Tiger","Panther","Wolf","He teaches Mowgli the “Bare Necessities.”"],
+        ["Who is the Greek goddess of wisdom?","Athena","Aphrodite","Hera","Demeter","Her symbol is often an owl."],
+        ["What is the name of the girl who visits Wonderland?","Alice","Dorothy","Wendy","Lucy","She follows a White Rabbit."],
+        ["Who wrote The Cat in the Hat?","Dr. Seuss","Eric Carle","Shel Silverstein","Maurice Sendak","His real name was Theodor Geisel."],
+        ["In Norse mythology, what is the name of the thunder god?","Thor","Loki","Odin","Freyr","His hammer is called Mjölnir."],
+        ["What is the name of the wooden puppet who wants to be a real boy?","Pinocchio","Peter Pan","Pippi Longstocking","Paddington","His nose grows when he lies."],
+        ["Who wrote the Percy Jackson books?","Rick Riordan","J.K. Rowling","R.L. Stine","Lemony Snicket","The main character is a demigod son of Poseidon."],
+        ["Which Greek hero completed twelve famous labors?","Heracles","Jason","Perseus","Achilles","Romans called him Hercules."],
+        ["What is the name of the rabbit in Winnie-the-Pooh?","Rabbit","Tigger","Eeyore","Owl","He is known for being organized and fond of his garden."],
+        ["Who wrote Pride and Prejudice?","Jane Austen","Emily Brontë","Mary Shelley","Louisa May Alcott","Elizabeth Bennet is the main character."],
+        ["What is the name of the giant in Jack and the Beanstalk?","The giant","The wizard","The king","The dragon","He lives in a castle above the clouds."]
+      ],
+      "Pop Culture & Slang": [
+        ["In modern slang, what does “no cap” usually mean?","No lie; I’m being serious","I need a hat","That is impossible","Let’s take a photo","“Cap” can mean a lie."],
+        ["If someone says “that outfit ate,” what do they mean?","It looked really good","It was messy","It was too expensive","It was borrowed","It is a compliment."],
+        ["What does “rizz” refer to?","Charm or charisma","A type of dance","A homework assignment","A video filter","It is shortened from “charisma.”"],
+        ["If a plan is called “mid,” how is it being described?","Average or unimpressive","Very confusing","Extremely expensive","Perfect","It is not especially great or terrible."],
+        ["What does “sus” mean in casual online slang?","Suspicious","Sleepy","Surprised","Successful","The word was popularized by the game Among Us."],
+        ["If someone says “bet” in response to a plan, what do they usually mean?","Okay, agreed","I lost money","I disagree","Maybe later","It is a casual way to say “sure.”"],
+        ["What does “touch grass” jokingly suggest someone should do?","Take a break and spend time offline","Start a garden business","Go barefoot indoors","Play a sports game","It is a playful reminder to step away from the internet."],
+        ["What does “main character energy” describe?","Confident, self-assured presence","Someone who writes movies","A video game power-up","A person who is always late","It is about carrying yourself like the star of your own story."],
+        ["What does “delulu” shorten?","Delusional","Delicious","Delighted","Delicate","It is often used jokingly about unrealistic hopes."],
+        ["What does “NPC” stand for in video games?","Non-player character","New player challenge","Network play code","Next-point contest","These characters are controlled by the game."],
+        ["What does “spill the tea” mean?","Share the gossip or news","Pour a cup of tea","Make a drink recipe","Tell a secret password","“Tea” can mean juicy information."],
+        ["What does “glow up” mean?","A positive change in appearance or confidence","A lamp turning on","A phone charging","A sudden change in weather","It describes a noticeable improvement over time."],
+        ["If a video “goes viral,” what happened?","It spread quickly to many people online","It was deleted","It got longer","It was made private","Lots of people share or watch it."],
+        ["What does “brain rot” jokingly refer to online?","Too much low-quality or absorbing internet content","A medical diagnosis from reading","A broken computer","A puzzle game","It is a humorous internet expression."],
+        ["In a group chat, what does “IYKYK” mean?","If you know, you know","I yelled, keep yelling","Is your keyboard yours?","I’ll yell kindly","It refers to an inside joke or shared context."],
+        ["What does “FOMO” stand for?","Fear of missing out","Fun online music option","Friends only meet outside","Feeling overwhelmed, move on","It describes worrying that others are having fun without you."],
+        ["What does “DM” usually mean on social media?","Direct message","Daily media","Digital magazine","Download mode","It is a private message sent to an account."],
+        ["What does “POV” stand for in a video caption?","Point of view","Photo of victory","Post on video","Person on vacation","It tells you whose perspective the clip shows."],
+        ["If someone says “I’m weak” after a funny joke, what do they mean?","They are laughing a lot","They need to exercise","They are sleepy","They are confused","It is an exaggerated reaction to something funny."],
+        ["What does “low-key” usually mean in casual conversation?","A little or somewhat","Very loudly","In secret forever","Completely impossible","It can soften a statement, as in “I low-key like it.”"]
+      ],
+      "Everyday & Technology": [
+        ["What does “www” stand for in a web address?","World Wide Web","Wide Web Window","Wireless World Wire","Web Work Way","It is the part of the internet accessed through websites."],
+        ["Which device measures temperature?","Thermometer","Barometer","Compass","Speedometer","It can be digital or filled with liquid."],
+        ["What does GPS help you find?","Your location and route","The weather on Mars","A phone’s battery level","A song’s key","It uses satellites to help with navigation."],
+        ["Which keyboard shortcut commonly copies selected text?","Ctrl+C or Command+C","Ctrl+V or Command+V","Ctrl+Z or Command+Z","Ctrl+P or Command+P","The letter is the first letter of “copy.”"],
+        ["What is the name for a book’s list of topics and page numbers at the back?","Index","Preface","Glossary","Appendix","It helps you find a particular subject."],
+        ["Which tool is used to find north, south, east, and west?","Compass","Ruler","Thermometer","Scale","It has a magnetized needle."],
+        ["What does a QR code usually let a phone do?","Open linked information","Charge its battery","Increase its volume","Print a photo","A camera can scan its square pattern."],
+        ["What is the name of a shape with eight sides?","Octagon","Hexagon","Pentagon","Heptagon","Stop signs have this shape."],
+        ["How many minutes are in one hour?","60","30","90","100","There are 24 hours in a day."],
+        ["Which unit is commonly used to measure computer file size?","Byte","Watt","Liter","Meter","A kilobyte contains many of these."],
+        ["What does an umbrella mainly protect you from?","Rain","Wind direction","Sunset","Cold drinks","It opens above your head."],
+        ["Which instrument tells you the direction of wind?","Weather vane","Rain gauge","Barometer","Compass rose","It often has an arrow that turns."],
+        ["What is the name for the money paid regularly to borrow something like a book late?","Fine","Tip","Coupon","Deposit","Libraries may charge one for overdue items."],
+        ["Which household appliance keeps food cold?","Refrigerator","Toaster","Blender","Oven","It slows food from spoiling."],
+        ["Which number is represented by the Roman numeral X?","10","5","50","100","It looks like two lines crossing."],
+        ["What does “www” typically appear before in many website addresses?","A domain name","A phone number","A postal code","A file size","It might be followed by a site name and a dot."],
+        ["Which button usually returns you to the previous webpage?","Back","Refresh","Home screen","Share","It often appears as a left-facing arrow."],
+        ["What do you call a triangle with three equal sides?","Equilateral triangle","Right triangle","Scalene triangle","Isosceles triangle","“Equi” means equal."],
+        ["Which household item is used to measure length?","Ruler","Colander","Ladle","Funnel","It is marked with centimeters or inches."],
+        ["What does a smoke detector warn you about?","Smoke or possible fire","A water leak","A power outage","An open window","It often makes a loud beeping sound."],
+        ["Which key usually starts a new line while typing?","Enter or Return","Escape","Tab","Shift","It is often labeled with a bent arrow."],
+        ["What does a battery store for a device?","Electrical energy","Internet history","Sound waves","Screen brightness","It powers a phone when it is unplugged."],
+        ["Which file format is commonly used for a portable document?","PDF","MP3","JPEG","HTML","Its full name is Portable Document Format."],
+        ["What is the name for a word that means the opposite of another word?","Antonym","Synonym","Acronym","Homophone","“Hot” and “cold” are examples."],
+        ["How many days are in a leap year?","366","365","364","360","February has one extra day."],
+        ["What does “Wi-Fi” let devices do?","Connect to a wireless network","Print without ink","Make a phone waterproof","Store photos on paper","It can connect a laptop or phone to the internet."],
+        ["Which of these is a web browser?","Safari","Excel","Bluetooth","Photos","It is an app used to visit websites."],
+        ["What is the name for the colored part of your eye?","Iris","Pupil","Retina","Cornea","It surrounds the dark opening in the center."],
+        ["Which household tool is used to tighten a screw?","Screwdriver","Hammer","Wrench","Pliers","It fits into the screw’s slot or cross."],
+        ["What does the abbreviation “FAQ” mean on a website?","Frequently asked questions","Fast access queue","File and quality","Free answer quiz","It collects questions many visitors ask."]
+      ]
+    };
+
+    const categories = Object.keys(questionGroups);
+    const categoryGrid = document.getElementById("category-grid");
+    categories.forEach((category, i) => {
+      const id = `category-${i}`;
+      const wrapper = document.createElement("span");
+      wrapper.className = "category-option";
+      wrapper.innerHTML = `<input type="checkbox" id="${id}" value="${category}" checked><label for="${id}">${category}</label>`;
+      categoryGrid.appendChild(wrapper);
+    });
+
+    const bank = Object.entries(questionGroups).flatMap(([category, questions]) => questions.map(([q, answer, wrong1, wrong2, wrong3, hint]) => ({category,q,answer,options:[answer,wrong1,wrong2,wrong3],hint})));
+    const $ = id => document.getElementById(id);
+    let round = [], index = 0, score = 0, streak = 0, locked = false, hintUsed = false, fiftyUsed = false, hiddenAnswers = new Set();
+    const bestKey = "rayees-trivia-best-v1";
+
+    function shuffle(items){
+      const result = [...items];
+      for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+      return result;
+    }
+    function updateBest(){
+      const record=JSON.parse(localStorage.getItem(bestKey)||"null");
+      $("best-score").textContent=record?`${record.score}/${record.total}`:"—";
+    }
+    function getRoundLength(){return Number(document.querySelector('input[name="roundLength"]:checked').value);}
+    function startGame(){
+      const selected=[...document.querySelectorAll('.category-option input:checked')].map(input=>input.value);
+      if(!selected.length){$("setup-note").textContent="Choose at least one category to play.";return;}
+      const pool=bank.filter(item=>selected.includes(item.category));
+      const wanted=Math.min(getRoundLength(),pool.length);
+      round=shuffle(pool).slice(0,wanted).map(item=>({...item,options:shuffle(item.options)}));
+      index=0;score=0;streak=0;hintUsed=false;fiftyUsed=false;
+      $("hint-button").disabled=false;$("fifty-button").disabled=false;
+      $("setup").style.display="none";$("result").classList.remove("active");$("game").classList.add("active");
+      $("setup-note").textContent=wanted<getRoundLength()?`Playing ${wanted} questions, the number available in those categories.`:"Your round will be shuffled from the selected topics.";
+      showQuestion();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function showQuestion(){
+      locked=false;hiddenAnswers.clear();
+      const item=round[index];
+      $("question-category").textContent=item.category;
+      $("score").textContent=score;
+      $("question-count").textContent=`Question ${index+1} of ${round.length}`;
+      $("streak-label").textContent=streak>1?`${streak} in a row`:"Keep going";
+      const progress=(index/round.length)*100;
+      $("progress-fill").style.width=`${progress}%`;
+      document.querySelector('.progress-track').setAttribute('aria-valuenow',String(Math.round(progress)));
+      $("question-text").textContent=item.q;
+      $("hint-box").classList.remove("show");$("hint-box").textContent="";
+      $("feedback").className="feedback";
+      $("answers").replaceChildren();
+      item.options.forEach((option,choiceIndex)=>{
+        const button=document.createElement("button");button.type="button";button.className="answer";button.dataset.answer=option;
+        button.innerHTML=`<span class="answer-letter">${String.fromCharCode(65+choiceIndex)}</span><span>${option}</span>`;
+        button.addEventListener("click",()=>chooseAnswer(button,option));
+        $("answers").appendChild(button);
+      });
+    }
+    function chooseAnswer(button,choice){
+      if(locked)return;locked=true;
+      const item=round[index];
+      document.querySelectorAll(".answer").forEach(answer=>{answer.disabled=true;if(answer.dataset.answer===item.answer)answer.classList.add("correct");});
+      const correct=choice===item.answer;
+      if(correct){score++;streak++;$("score").textContent=score;$("feedback").className="feedback show";$("feedback-message").textContent=streak>1?`Correct! ${streak} in a row.`:"Correct!";}
+      else{streak=0;button.classList.add("incorrect");$("feedback").className="feedback wrong show";$("feedback-message").textContent=`Not quite. The answer is ${item.answer}.`;}
+      $("next-button").textContent=index===round.length-1?"See your score →":"Next question →";
+    }
+    function useHint(){
+      if(hintUsed)return;hintUsed=true;$("hint-button").disabled=true;
+      $("hint-box").textContent=round[index].hint;$("hint-box").classList.add("show");
+    }
+    function useFifty(){
+      if(fiftyUsed||locked)return;fiftyUsed=true;$("fifty-button").disabled=true;
+      const wrong=[...document.querySelectorAll(".answer")].filter(button=>button.dataset.answer!==round[index].answer);
+      shuffle(wrong).slice(0,2).forEach(button=>{button.classList.add("hidden-choice");hiddenAnswers.add(button.dataset.answer);});
+    }
+    function nextQuestion(){index++;if(index>=round.length){finishGame();return;}showQuestion();}
+    function finishGame(){
+      $("game").classList.remove("active");$("result").classList.add("active");
+      $("progress-fill").style.width="100%";
+      $("final-score").textContent=`${score} / ${round.length}`;
+      const pct=Math.round((score/round.length)*100);
+      const record=JSON.parse(localStorage.getItem(bestKey)||"null");
+      let newRecord=false;
+      if(!record||score>record.score||(score===record.score&&round.length>record.total)){localStorage.setItem(bestKey,JSON.stringify({score,total:round.length}));newRecord=true;}
+      const message=pct===100?"Perfect round. You knew your stuff.":pct>=80?"Excellent round. That was impressive.":pct>=55?"Nice work. You had a strong run.":pct>=30?"Good effort. There’s a lot in that mix.":"A fresh round is a great rematch.";
+      $("result-title").textContent=newRecord&&record?"New personal best!":message;
+      $("result-detail").textContent=`${message}${newRecord?" Your best score has been saved on this device.":" Your best score is saved on this device."}`;
+      $("result-mark").textContent=pct>=55?"✓":"↻";updateBest();window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function returnToSetup(){$("game").classList.remove("active");$("result").classList.remove("active");$("setup").style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
+    $("play-button").addEventListener("click",startGame);
+    $("play-again").addEventListener("click",startGame);
+    $("change-settings").addEventListener("click",returnToSetup);
+    $("next-button").addEventListener("click",nextQuestion);
+    $("hint-button").addEventListener("click",useHint);
+    $("fifty-button").addEventListener("click",useFifty);
+    $("toggle-categories").addEventListener("click",()=>{
+      const inputs=[...document.querySelectorAll('.category-option input')];
+      const shouldSelect=inputs.some(input=>!input.checked);
+      inputs.forEach(input=>input.checked=shouldSelect);
+      $("toggle-categories").textContent=shouldSelect?"Clear all":"Select all";
+    });
+    updateBest();
+  </script>
+</body>
+</html>
