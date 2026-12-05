@@ -624,13 +624,16 @@ button, a, input, select, article, section { -webkit-tap-highlight-color: transp
 
 .topbar {
   height: 55px;
-  background: rgba(47, 69, 89, .58);
+  /* Tools rebuild 2026-12-05: near-opaque background so scrolling page text
+     no longer shows through the fixed topbar (was rgba .58). Height, layout,
+     border and blur otherwise unchanged. */
+  background: rgba(47, 69, 89, .97);
   border-bottom-color: rgba(216,199,185,.13);
   -webkit-backdrop-filter: blur(18px) saturate(152%);
   backdrop-filter: blur(18px) saturate(152%);
   box-shadow: 0 8px 30px rgba(0,0,0,.08);
 }
-html[data-theme="light"] .topbar { background: rgba(255,255,255,.74); border-bottom-color: rgba(47,69,89,.12); }
+html[data-theme="light"] .topbar { background: rgba(255,255,255,.97); border-bottom-color: rgba(47,69,89,.12); }
 .topbar nav { align-items: center; gap: 24px; }
 .topbar nav a, .topbar nav button { opacity: .78; transform: translateY(0) scale(1); transition: color .22s ease, opacity .22s ease, transform .22s cubic-bezier(.2,.8,.2,1), font-weight .22s ease; }
 .topbar nav .nav-learn { --nav-accent: var(--learn-accent); }

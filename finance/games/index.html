@@ -1,7 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F4559"><title>Play — Financial Literacy</title><link rel="icon" href="../assets/favicon.ico"><script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script><link rel="stylesheet" href="../styles.css?v=29"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F4559"><title>Play — Financial Literacy</title><link rel="icon" href="../assets/favicon.ico"><script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script><link rel="stylesheet" href="../styles.css?v=42"><link rel="stylesheet" href="games.css?v=30"></head>
 <body><header class="topbar"><div class="topbar-inner"><a class="top-logo" href="../" aria-label="Financial Literacy home"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><nav aria-label="Primary navigation"><a class="nav-learn" href="../learn/">Learn</a><a class="nav-quiz" href="../?quiz=open">Quiz</a><a class="nav-play" href="./">Play</a><a class="nav-tools" href="../tools/">Tools</a><button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button><button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button></nav></div></header>
-<main class="page-main game-main"><section class="page-hero page-width game-hero"><div><span class="page-kicker">Make the next move</span><h1>Decision lab</h1><p>Small choices change what is possible next.</p></div></section>
-<section class="subpage-section page-width"><div class="game-onboarding" id="game-onboarding"><div><p class="game-question">Do you know which financial decision to make next?</p><h2>Let’s find out.</h2><div class="game-rules"><span><i class="rule-cash">◉</i> Keep cash reserves</span><span><i class="rule-debt">△</i> Keep debt manageable</span><span><i class="rule-stability">✦</i> Maintain stability</span></div><button class="game-start" id="game-start">Get started</button></div></div>
-<div class="simulator hidden" id="simulator"><aside class="sim-status"><div class="score-block"><span>Decision score</span><strong id="score-value">95</strong></div><div class="meter"><div class="meter-head"><span>Cash</span><strong id="cash-value">65</strong></div><div class="meter-track"><span id="cash-meter"></span></div></div><div class="meter"><div class="meter-head"><span>Debt</span><strong id="debt-value">25</strong></div><div class="meter-track debt-track"><span id="debt-meter"></span></div></div><div class="meter"><div class="meter-head"><span>Stability</span><strong id="stability-value">55</strong></div><div class="meter-track stability-track"><span id="stability-meter"></span></div></div><p class="interest-status" id="interest-status">Debt compounds 3 points before each new event.</p><a class="back-link" href="../">Return home</a></aside>
-<div class="sim-stage" id="sim-stage"><div class="event-topline"><span class="round" id="round-label">Event 1 of 7</span><span class="event-category" id="event-category"></span></div><div class="event-visual" id="event-visual" aria-hidden="true"></div><h2 id="scenario-title"></h2><p id="scenario-copy"></p><div class="sim-choices" id="sim-choices"></div><div class="sim-outcome hidden" id="sim-outcome" aria-live="polite"></div><button class="next-button hidden" id="sim-next">Next event</button></div></div></section></main>
-<footer class="site-footer"><a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p></footer><script src="../theme.js?v=4"></script><script src="games.js?v=5"></script></body></html>
+<main class="page-main game-main">
+<section class="page-hero page-width game-hero"><div><span class="page-kicker">Make the next move</span><h1>Decision lab</h1><p>Seven decisions, one year, no hidden points. Every choice moves the meters — and you see exactly how.</p></div></section>
+<section class="subpage-section page-width game-section">
+
+<div class="game-onboarding" id="game-onboarding">
+  <p class="game-kicker">Before you play — how this works</p>
+  <h2>A year of money decisions, in seven moves.</h2>
+  <p class="game-intro">You are looking after a fictional household for one year. Seven everyday situations will come up — a repair, a rent rise, a bonus, a card offer — and each time you pick what to do. There is no quiz, no right answer hidden in the code, and no score you cannot see.</p>
+
+  <div class="onboarding-grid">
+    <section class="onboarding-block" aria-labelledby="ob-models">
+      <h3 id="ob-models">What the game models</h3>
+      <p>A year of ordinary financial life: income arrives, bills arrive, and surprises arrive. Your decisions shape three things — how much cash you have on hand, how much debt you carry, and how stable your position is when the next surprise comes.</p>
+    </section>
+    <section class="onboarding-block" aria-labelledby="ob-meters">
+      <h3 id="ob-meters">The three meters</h3>
+      <dl class="meter-defs">
+        <div><dt>Cash — 0 to 100</dt><dd>Your liquid reserves. 0 means no cushion at all; 100 means a deep one. Cash pays for surprises without borrowing.</dd></div>
+        <div><dt>Debt — 0 to 100</dt><dd>How much you owe. 0 means debt-free; 100 means debt at an unmanageable level. Debt costs interest and limits your options.</dd></div>
+        <div><dt>Stability — 0 to 100</dt><dd>How well you could absorb a shock. 0 means one surprise away from crisis; 100 means highly resilient.</dd></div>
+      </dl>
+      <p>Each meter is a normalized 0–100 value, so the three can be compared directly.</p>
+    </section>
+    <section class="onboarding-block" aria-labelledby="ob-change">
+      <h3 id="ob-change">How the meters change</h3>
+      <p>Every choice moves the meters — sometimes in opposite directions. A choice can raise your cash while lowering your stability, or cut your debt while thinning your cushion. You will not see any numbers before you choose; after you choose, you will see exactly what moved and why.</p>
+      <p><strong>The interest rule, stated up front:</strong> between events, any debt you carry accrues interest equal to 4% of the debt meter, minimum 1 point — and high debt strains stability, so stability falls by 1 point as well (by 4 points when debt is above 70). This step is shown in your timeline before every event it applies to. It is the only change that happens without a decision, and it is never silent.</p>
+    </section>
+    <section class="onboarding-block" aria-labelledby="ob-score">
+      <h3 id="ob-score">How the score works</h3>
+      <p class="formula">Decision score = (Cash + Stability + (100 − Debt)) ÷ 3</p>
+      <p>The score is the average of the three meter readings, with debt counted the other way round — because lower debt is better. All three meters start at fixed values (Cash 65, Debt 25, Stability 55), so you begin at <strong>65</strong>, not at 100. Nothing is pre-seeded and nothing is hidden: the formula is printed next to the score throughout the game and again on the verdict.</p>
+      <p>At the end you get a grade band — <strong>80+ Resilient · 60–79 Steady · 40–59 Stretched · below 40 Fragile</strong> — plus a read of your decision pattern and what would have happened if you had chosen differently at the two most consequential moments.</p>
+    </section>
+    <section class="onboarding-block" aria-labelledby="ob-play">
+      <h3 id="ob-play">How to play</h3>
+      <ol>
+        <li>You will face <strong>7 decisions</strong> per run, drawn from a pool of 17 situations. Two appear in most runs — the employer retirement match and the annual bonus — so runs feel coherent while staying different.</li>
+        <li>Read the situation, then pick the option you would actually do. Each button describes only what the option <em>is</em>, not what it will do to your meters.</li>
+        <li>After each decision, read the recap: what changed, why, the short- and long-term consequences, the assumption behind the result — and what the paths you did not take would have done.</li>
+        <li>Some choices have no single correct answer. Choosing between credit cards, for example, depends on whether you would pay in full or carry a balance — two reasonable choices can lead to genuinely different paths.</li>
+      </ol>
+    </section>
+    <section class="onboarding-block onboarding-note" aria-labelledby="ob-note">
+      <h3 id="ob-note">A note before you start</h3>
+      <p>These scenarios are fictional and educational. They are not personalized financial advice, and they do not know your real situation. Amounts and meter movements are simplified illustrations of real tradeoffs, not predictions. For decisions about your own money, consult a qualified professional.</p>
+    </section>
+  </div>
+
+  <button class="game-start" id="game-start" type="button">Start the year — 7 decisions</button>
+  <p class="onboarding-foot">Takes about five minutes. You can replay for a new set of seven situations.</p>
+  <noscript><p class="noscript-note">This game needs JavaScript to play — the decisions, meters and scoring all run in your browser. Without it, you can still read the concepts it is built on: <a href="../learn/#emergency-fund">emergency fund</a>, <a href="../learn/#apr">APR</a>, <a href="../learn/#credit-utilization">credit utilization</a>, <a href="../learn/#budget">budget</a>, and the <a href="../tools/#payoff">credit payoff tool</a>.</p></noscript>
+</div>
+
+<div class="simulator hidden" id="simulator">
+  <aside class="sim-status" aria-label="Your position">
+    <div class="score-block"><span>Decision score</span><strong id="score-value">65</strong><small id="score-note">Cash 65 + Stability 55 + freedom from debt 75, averaged.</small></div>
+    <div class="meter"><div class="meter-head"><span>Cash</span><strong id="cash-value">65</strong></div><div class="meter-track" role="meter" aria-label="Cash" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span id="cash-meter" style="width:65%"></span></div><p class="meter-def">Liquid reserves. 0 = none · 100 = deep cushion.</p></div>
+    <div class="meter"><div class="meter-head"><span>Debt</span><strong id="debt-value">25</strong></div><div class="meter-track debt-track" role="meter" aria-label="Debt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span id="debt-meter" style="width:25%"></span></div><p class="meter-def">What you owe. 0 = debt-free · 100 = unmanageable.</p></div>
+    <div class="meter"><div class="meter-head"><span>Stability</span><strong id="stability-value">55</strong></div><div class="meter-track stability-track" role="meter" aria-label="Stability" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span id="stability-meter" style="width:55%"></span></div><p class="meter-def">Ability to absorb a shock. 0 = fragile · 100 = resilient.</p></div>
+    <p class="formula-note">Score = (Cash + Stability + (100 − Debt)) ÷ 3. Starts at 65.</p>
+    <p class="interest-status" id="interest-status">No interest yet — interest is added before Events 2–7, only while you carry debt.</p>
+    <a class="back-link" href="../">Return home</a>
+  </aside>
+  <div class="sim-stage-wrap">
+    <div class="sim-stage" id="sim-stage">
+      <div class="event-progress" aria-label="Progress through the run">
+        <div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
+        <div class="progress-dots" id="progress-dots"></div>
+      </div>
+      <div class="event-topline"><span class="round" id="round-label">Event 1 of 7</span><span class="event-category" id="event-category"></span></div>
+      <h2 id="scenario-title" tabindex="-1"></h2>
+      <p id="scenario-copy"></p>
+      <div class="sim-choices" id="sim-choices"></div>
+      <div class="sim-outcome hidden" id="sim-outcome" aria-live="polite"></div>
+      <button class="next-button hidden" id="sim-next" type="button">Next decision</button>
+    </div>
+    <section class="run-timeline-wrap" id="run-timeline-wrap" aria-labelledby="timeline-heading">
+      <h3 id="timeline-heading">Your run so far</h3>
+      <p class="timeline-intro">Every decision and every interest step, in order. Nothing changes off-screen.</p>
+      <ol class="run-timeline" id="run-timeline"></ol>
+    </section>
+  </div>
+</div>
+
+</section></main>
+<footer class="site-footer"><a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p></footer><script src="../theme.js?v=4"></script><script src="games.js?v=30"></script></body></html>
