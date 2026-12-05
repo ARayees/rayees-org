@@ -7,7 +7,7 @@
     },
     {
       "slug": "milano-cortina-olympics",
-      "name": "Milano Cortina Olympics",
+      "name": "Cortina",
       "count": 1
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "slug": "lancaster-pa",
-      "name": "Lancaster, PA",
+      "name": "Lancaster",
       "count": 3
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "slug": "ireland",
-      "name": "Ireland \u2014 Cliffs of Moher",
+      "name": "Cliffs of Moher",
       "count": 4
     },
     {
@@ -57,12 +57,12 @@
     },
     {
       "slug": "slovenia",
-      "name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "name": "Ljubljana",
       "count": 7
     },
     {
       "slug": "vaduz",
-      "name": "Vaduz, Liechtenstein",
+      "name": "Vaduz",
       "count": 3
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "slug": "austrian-gp",
-      "name": "Austrian Grand Prix \u2014 Red Bull Ring",
+      "name": "Red Bull Ring",
       "count": 3
     },
     {
@@ -92,7 +92,7 @@
     },
     {
       "slug": "alps-spring",
-      "name": "Alps \u2014 Spring",
+      "name": "Alps",
       "count": 3
     },
     {
@@ -117,18 +117,13 @@
     },
     {
       "slug": "california-fall",
-      "name": "California \u2014 Fall 2026",
+      "name": "California",
       "count": 7
     },
     {
       "slug": "salt-lake-city",
       "name": "Salt Lake City",
       "count": 1
-    },
-    {
-      "slug": "on-the-move-2025",
-      "name": "On the Move \u2014 2025",
-      "count": 2
     }
   ],
   "items": [
@@ -431,7 +426,7 @@
     {
       "id": "18085664515905179",
       "place": "milano-cortina-olympics",
-      "place_name": "Milano Cortina Olympics",
+      "place_name": "Cortina",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/milano-cortina-olympics/18085664515905179_9x16.jpg",
@@ -648,7 +643,8 @@
           "w": 1173,
           "h": 660
         }
-      }
+      },
+      "rot": -90
     },
     {
       "id": "17944887942345379",
@@ -759,7 +755,8 @@
           "w": 1173,
           "h": 660
         }
-      }
+      },
+      "rot": -90
     },
     {
       "id": "17952630252038055",
@@ -801,7 +798,7 @@
     {
       "id": "18089659157222093",
       "place": "lancaster-pa",
-      "place_name": "Lancaster, PA",
+      "place_name": "Lancaster",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/lancaster-pa/18089659157222093_9x16.jpg",
@@ -838,7 +835,7 @@
     {
       "id": "17915224794265726",
       "place": "lancaster-pa",
-      "place_name": "Lancaster, PA",
+      "place_name": "Lancaster",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/lancaster-pa/17915224794265726_9x16.jpg",
@@ -875,7 +872,7 @@
     {
       "id": "17970920550154304",
       "place": "lancaster-pa",
-      "place_name": "Lancaster, PA",
+      "place_name": "Lancaster",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/lancaster-pa/17970920550154304_9x16.jpg",
@@ -1245,7 +1242,7 @@
     {
       "id": "17887945485450735",
       "place": "ireland",
-      "place_name": "Ireland \u2014 Cliffs of Moher",
+      "place_name": "Cliffs of Moher",
       "crops": {
         "9x16": {
           "jpg": "/assets/img/ireland/17887945485450735_9x16.jpg",
@@ -1282,7 +1279,7 @@
     {
       "id": "18097436500955369",
       "place": "ireland",
-      "place_name": "Ireland \u2014 Cliffs of Moher",
+      "place_name": "Cliffs of Moher",
       "crops": {
         "9x16": {
           "jpg": "/assets/img/ireland/18097436500955369_9x16.jpg",
@@ -1319,7 +1316,7 @@
     {
       "id": "18093416243026015",
       "place": "ireland",
-      "place_name": "Ireland \u2014 Cliffs of Moher",
+      "place_name": "Cliffs of Moher",
       "crops": {
         "9x16": {
           "jpg": "/assets/img/ireland/18093416243026015_9x16.jpg",
@@ -1356,7 +1353,7 @@
     {
       "id": "18082273133368251",
       "place": "ireland",
-      "place_name": "Ireland \u2014 Cliffs of Moher",
+      "place_name": "Cliffs of Moher",
       "crops": {
         "9x16": {
           "jpg": "/assets/img/ireland/18082273133368251_9x16.jpg",
@@ -1573,7 +1570,8 @@
           "w": 1173,
           "h": 660
         }
-      }
+      },
+      "rot": -90
     },
     {
       "id": "18164961139420475",
@@ -1800,7 +1798,7 @@
     {
       "id": "17967791462896202",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/17967791462896202_9x16.jpg",
@@ -1832,12 +1830,13 @@
           "w": 1173,
           "h": 660
         }
-      }
+      },
+      "rot": -90
     },
     {
       "id": "18015572507837867",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/18015572507837867_9x16.jpg",
@@ -1874,7 +1873,7 @@
     {
       "id": "17996009012933045",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/17996009012933045_9x16.jpg",
@@ -1911,7 +1910,7 @@
     {
       "id": "18050297855742261",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/18050297855742261_9x16.jpg",
@@ -1948,7 +1947,7 @@
     {
       "id": "18574593433012389",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/18574593433012389_9x16.jpg",
@@ -1985,7 +1984,7 @@
     {
       "id": "17867364753526367",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/17867364753526367_9x16.jpg",
@@ -2022,7 +2021,7 @@
     {
       "id": "18418106002125286",
       "place": "slovenia",
-      "place_name": "Slovenia \u2014 Ljubljana & Soca Valley",
+      "place_name": "Ljubljana",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/slovenia/18418106002125286_9x16.jpg",
@@ -2059,7 +2058,7 @@
     {
       "id": "18349845064244941",
       "place": "vaduz",
-      "place_name": "Vaduz, Liechtenstein",
+      "place_name": "Vaduz",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/vaduz/18349845064244941_9x16.jpg",
@@ -2096,7 +2095,7 @@
     {
       "id": "18085130246385784",
       "place": "vaduz",
-      "place_name": "Vaduz, Liechtenstein",
+      "place_name": "Vaduz",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/vaduz/18085130246385784_9x16.jpg",
@@ -2133,7 +2132,7 @@
     {
       "id": "18079085306642804",
       "place": "vaduz",
-      "place_name": "Vaduz, Liechtenstein",
+      "place_name": "Vaduz",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/vaduz/18079085306642804_9x16.jpg",
@@ -2318,7 +2317,7 @@
     {
       "id": "17977870404026161",
       "place": "austrian-gp",
-      "place_name": "Austrian Grand Prix \u2014 Red Bull Ring",
+      "place_name": "Red Bull Ring",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/austrian-gp/17977870404026161_9x16.jpg",
@@ -2355,7 +2354,7 @@
     {
       "id": "18105934651820503",
       "place": "austrian-gp",
-      "place_name": "Austrian Grand Prix \u2014 Red Bull Ring",
+      "place_name": "Red Bull Ring",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/austrian-gp/18105934651820503_9x16.jpg",
@@ -2392,7 +2391,7 @@
     {
       "id": "18132436291595570",
       "place": "austrian-gp",
-      "place_name": "Austrian Grand Prix \u2014 Red Bull Ring",
+      "place_name": "Red Bull Ring",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/austrian-gp/18132436291595570_9x16.jpg",
@@ -2984,7 +2983,7 @@
     {
       "id": "18167680129408794",
       "place": "alps-spring",
-      "place_name": "Alps \u2014 Spring",
+      "place_name": "Alps",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/alps-spring/18167680129408794_9x16.jpg",
@@ -3021,7 +3020,7 @@
     {
       "id": "17965649772025979",
       "place": "alps-spring",
-      "place_name": "Alps \u2014 Spring",
+      "place_name": "Alps",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/alps-spring/17965649772025979_9x16.jpg",
@@ -3058,7 +3057,7 @@
     {
       "id": "18094334738587803",
       "place": "alps-spring",
-      "place_name": "Alps \u2014 Spring",
+      "place_name": "Alps",
       "crops": {
         "9x16": {
           "jpg": "/assets%202/img/alps-spring/18094334738587803_9x16.jpg",
@@ -3423,7 +3422,8 @@
           "w": 1173,
           "h": 660
         }
-      }
+      },
+      "rot": -90
     },
     {
       "id": "18075473663651712",
@@ -3534,7 +3534,8 @@
           "w": 1173,
           "h": 660
         }
-      }
+      },
+      "rot": -90
     },
     {
       "id": "18420934051179613",
@@ -3872,7 +3873,7 @@
     {
       "id": "17894777220603749",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/17894777220603749_9x16.jpg",
@@ -3909,7 +3910,7 @@
     {
       "id": "18126811049507412",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/18126811049507412_9x16.jpg",
@@ -3946,7 +3947,7 @@
     {
       "id": "18102564620253935",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/18102564620253935_9x16.jpg",
@@ -3983,7 +3984,7 @@
     {
       "id": "18117185687020517",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/18117185687020517_9x16.jpg",
@@ -4020,7 +4021,7 @@
     {
       "id": "18065154239525480",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/18065154239525480_9x16.jpg",
@@ -4057,7 +4058,7 @@
     {
       "id": "18024839876717764",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/18024839876717764_9x16.jpg",
@@ -4094,7 +4095,7 @@
     {
       "id": "18127937272672054",
       "place": "california-fall",
-      "place_name": "California \u2014 Fall 2026",
+      "place_name": "California",
       "crops": {
         "9x16": {
           "jpg": "/trips-v3-A/assets/img/california-fall/18127937272672054_9x16.jpg",
@@ -4160,80 +4161,6 @@
         "16x9": {
           "jpg": "/trips-v3-A/assets/img/salt-lake-city/18047509103355368_16x9.jpg",
           "webp": "/trips-v3-A/assets/img/salt-lake-city/18047509103355368_16x9.jpg",
-          "w": 1173,
-          "h": 660
-        }
-      }
-    },
-    {
-      "id": "18096385174513505",
-      "place": "on-the-move-2025",
-      "place_name": "On the Move \u2014 2025",
-      "crops": {
-        "9x16": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_9x16.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_9x16.jpg",
-          "w": 1170,
-          "h": 2080
-        },
-        "4x5": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_4x5.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_4x5.jpg",
-          "w": 1179,
-          "h": 1473
-        },
-        "1x1": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_1x1.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_1x1.jpg",
-          "w": 1179,
-          "h": 1179
-        },
-        "3x4": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_3x4.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_3x4.jpg",
-          "w": 1179,
-          "h": 1572
-        },
-        "16x9": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_16x9.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/18096385174513505_16x9.jpg",
-          "w": 1173,
-          "h": 660
-        }
-      }
-    },
-    {
-      "id": "17932969563059804",
-      "place": "on-the-move-2025",
-      "place_name": "On the Move \u2014 2025",
-      "crops": {
-        "9x16": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_9x16.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_9x16.jpg",
-          "w": 1170,
-          "h": 2080
-        },
-        "4x5": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_4x5.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_4x5.jpg",
-          "w": 1179,
-          "h": 1473
-        },
-        "1x1": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_1x1.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_1x1.jpg",
-          "w": 1179,
-          "h": 1179
-        },
-        "3x4": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_3x4.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_3x4.jpg",
-          "w": 1179,
-          "h": 1572
-        },
-        "16x9": {
-          "jpg": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_16x9.jpg",
-          "webp": "/trips-v3-A/assets/img/on-the-move-2025/17932969563059804_16x9.jpg",
           "w": 1173,
           "h": 660
         }

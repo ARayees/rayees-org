@@ -1,9 +1,9 @@
-/* Trips v3 — photos only, scrapbook collage.
-   Shuffle on load + Shuffle pill. Lightbox. No hero, no footer, no text
-   beyond the top bar and the scrapbook place-name tiles.
-   Scrapbook tiles: place names interspersed in the masonry on the home
-   page only, ~1 per 8-10 photos, each place at most once per shuffle.
-   Tapping one filters to that place. */
+/* Trips v4 — photos only, short square grid.
+   Home: 9 square photos (3x3), one fancy caption under each.
+   Click a home photo -> its place page. Place pages: that place's
+   photos only, click -> lightbox. Shuffle pill shows a small
+   Apple-style orbiting-thumbnails animation, then a new random 9.
+   No hero, no footer, no text beyond the top bar and the captions. */
 const THEME_KEY = 'r2-theme';
 function applyTheme() {
   document.documentElement.dataset.theme =
@@ -24,75 +24,84 @@ function shuffle(a) {
   }
   return a;
 }
-const RATIO_POOL = [['9x16', 0.30], ['3x4', 0.22], ['1x1', 0.22], ['4x5', 0.16], ['16x9', 0.10]];
-function pickRatio() {
-  let r = Math.random(), acc = 0;
-  for (const [name, w] of RATIO_POOL) { acc += w; if (r <= acc) return name; }
-  return '3x4';
-}
 function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
-let DATA = null, activePlace = null, shown = [];
+let DATA = null, shown = [];
 const PAGE_PLACE = document.body.dataset.place || null;
 
-/* Six quiet font treatments, rotated per tile. No bright colours. */
-const SCRAP_FONTS = ['scrap-a', 'scrap-b', 'scrap-c', 'scrap-d', 'scrap-e', 'scrap-f'];
-const SCRAP_INKS = ['ink-champagne', 'ink-teal', 'ink-pale', 'ink-muted'];
-
-function scrapTileHTML(place, i) {
-  const font = SCRAP_FONTS[(i + Math.floor(Math.random() * SCRAP_FONTS.length)) % SCRAP_FONTS.length];
-  const ink = SCRAP_INKS[Math.floor(Math.random() * SCRAP_INKS.length)];
-  const blob = Math.random() < 0.5 ? ' blob' : '';
-  const blobTone = blob ? (Math.random() < 0.5 ? ' blob-frost' : ' blob-champagne') : '';
-  const rot = (Math.random() * 8 - 4).toFixed(1);
-  /* Long names get smaller type so they stay scrapbook-sized, not banner-sized. */
-  const long = place.name.length > 22;
-  const size = long
-    ? (18 + Math.random() * 4).toFixed(1)
-    : (22 + Math.random() * 12).toFixed(1);
-  return `<div class="scrap ${font} ${ink}${blob}${blobTone}" data-place="${esc(place.slug)}" ` +
-    `style="font-size:${size}px;--rot:${rot}deg" role="button" tabindex="0" ` +
-    `aria-label="${esc(place.name)} — show only this place">${esc(place.name)}</div>`;
+/* One fancy caption style per place, fixed by slug so a place keeps
+   its font. Six serif/sans treatments, four muted R2 inks. Straight
+   text only — straight text only. */
+const CAP_FONTS = ['cap-a', 'cap-b', 'cap-c', 'cap-d', 'cap-e', 'cap-f'];
+const CAP_INKS = ['ink-champagne', 'ink-teal', 'ink-pale', 'ink-muted'];
+function placeStyle(slug) {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return CAP_FONTS[h % CAP_FONTS.length] + ' ' + CAP_INKS[(h >> 3) % CAP_INKS.length];
 }
 
-function tileHTML(it) {
-  const ratio = pickRatio();
-  const c = it.crops[ratio];
-  return `<figure class="tile" data-id="${esc(it.id)}">` +
-    `<img src="${esc(c.jpg)}" alt="${esc(it.place_name)}" loading="lazy" width="${c.w}" height="${c.h}"></figure>`;
+/* Sideways photos carry "rot": -90 in data.json; rotate the image
+   back upright. Tiles are square 1:1, so a 90-degree turn keeps
+   the tile square and the grid intact. */
+function rotStyle(it) {
+  return it.rot ? ` style="transform:rotate(${it.rot}deg)"` : '';
 }
 
-function render() {
+function tileHTML(it, i) {
+  const c = it.crops['1x1'];
+  const inner =
+    `<span class="ph"><img src="${esc(c.jpg)}" alt="${esc(it.place_name)}" loading="lazy" width="${c.w}" height="${c.h}"${rotStyle(it)}></span>` +
+    `<span class="cap ${placeStyle(it.place)}">${esc(it.place_name)}</span>`;
+  if (PAGE_PLACE) {
+    return `<figure class="tile" data-id="${esc(it.id)}" style="--d:${(i * 45).toFixed(0)}ms">${inner}</figure>`;
+  }
+  return `<figure class="tile" style="--d:${(i * 45).toFixed(0)}ms"><a class="tile-link" href="./${esc(it.place)}/" aria-label="${esc(it.place_name)}">${inner}</a></figure>`;
+}
+
+function pickNine() {
+  return shuffle(DATA.items.slice()).slice(0, 9);
+}
+
+function render(list) {
   const grid = document.getElementById('masonry');
-  let list = DATA.items.slice();
-  if (PAGE_PLACE) list = list.filter(i => i.place === PAGE_PLACE);
-  else if (activePlace) list = list.filter(i => i.place === activePlace);
-  shuffle(list);
   shown = list;
-  let html = list.map(tileHTML);
-  /* Home, unfiltered only: intersperse ~12 scrapbook place-name tiles. */
-  if (!PAGE_PLACE && !activePlace) {
-    const places = shuffle(DATA.places.slice()).slice(0, 12);
-    places.forEach((place, k) => {
-      /* Roughly one text tile per 8-10 photos, at a random spot. */
-      const pos = Math.min(html.length, Math.floor((k + 1) * (html.length / 13) + Math.random() * 5));
-      html.splice(pos, 0, scrapTileHTML(place, k));
-    });
-  }
-  grid.innerHTML = html.join('');
+  grid.innerHTML = list.map(tileHTML).join('');
 }
 
-function setPlace(slug) {
-  if (PAGE_PLACE) { /* on a place page, a scrap tile navigates */
-    location.href = slug ? `./${slug}/` : '../';
-    return;
-  }
-  activePlace = slug || null;
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+/* Shuffle: a small quiet overlay — a ring of ~12 tiny thumbnails
+   orbiting in the centre, popping in one by one — then the new
+   grid fades in with a slight stagger. ~900ms total. */
+function shuffleWithAnimation() {
+  const veil = document.getElementById('shuffle-veil');
+  const ring = document.getElementById('shuffle-ring');
+  if (!veil || !ring || !DATA) { renderHomeOrPlace(); return; }
+  const thumbs = shuffle(DATA.items.slice()).slice(0, 12);
+  ring.innerHTML = thumbs.map((it, i) => {
+    const angle = (i * 360 / thumbs.length).toFixed(1);
+    const c = it.crops['1x1'];
+    return `<img src="${esc(c.jpg)}" alt="" style="--a:${angle}deg;--d:${(i * 55).toFixed(0)}ms"${rotStyle(it)}>`;
+  }).join('');
+  veil.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    renderHomeOrPlace();
+    veil.classList.remove('show');
+    document.body.style.overflow = '';
+  }, 950);
 }
 
-/* lightbox — photo only */
+function renderHomeOrPlace() {
+  let list;
+  if (PAGE_PLACE) {
+    list = shuffle(DATA.items.filter(i => i.place === PAGE_PLACE));
+  } else {
+    list = pickNine();
+  }
+  render(list);
+  window.scrollTo(0, 0);
+}
+
+/* lightbox — place pages only, photo only */
 let lbIndex = 0;
 function openLightbox(id) {
   const idx = shown.findIndex(i => i.id === id);
@@ -108,6 +117,7 @@ function showLb() {
   const img = document.getElementById('lb-img');
   img.src = c.jpg;
   img.alt = it.place_name;
+  img.style.transform = it.rot ? `rotate(${it.rot}deg)` : '';
 }
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
@@ -123,20 +133,13 @@ async function init() {
   document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', toggleTheme));
   const res = await fetch(DATA_URL);
   DATA = await res.json();
-  render();
+  renderHomeOrPlace();
   const sh = document.getElementById('shuffle');
-  if (sh) sh.addEventListener('click', render);
+  if (sh) sh.addEventListener('click', shuffleWithAnimation);
   document.getElementById('masonry').addEventListener('click', e => {
-    const s = e.target.closest('.scrap');
-    if (s) { setPlace(s.dataset.place || null); return; }
+    if (!PAGE_PLACE) return; /* home: tiles are links to place pages */
     const t = e.target.closest('.tile');
     if (t) openLightbox(t.dataset.id);
-  });
-  document.getElementById('masonry').addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('scrap')) {
-      e.preventDefault();
-      setPlace(e.target.dataset.place || null);
-    }
   });
   document.getElementById('lightbox').addEventListener('click', e => {
     if (e.target.id === 'lightbox' || e.target.id === 'lb-close') closeLightbox();
