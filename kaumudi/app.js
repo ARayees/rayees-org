@@ -1,164 +1,129 @@
-/* Kaumudi — text size + Malayalam/English navigation toggle only.
-   Article headlines, summaries and body text always stay in Malayalam.
-   Tapping a story opens an in-page reader (no external links anywhere).
-   Photos zoom in place. Big Malayalam Next/Back buttons in the reader. */
+/* Kaumudi e-paper viewer.
+   One page image at a time, big Malayalam Previous / Next buttons,
+   a Pages grid of thumbnails, tap-to-zoom on the page image.
+   Language toggle translates ONLY small UI words (Pages, Previous, Next,
+   Back, Page X of N, the zoom hint). Page content is images.
+   No external links anywhere on the site. */
 (function () {
   var LANG_KEY = "kk-lang";
-  var SIZE_KEY = "kk-textsize";
 
-  function setLang(lang) {
+  var data = null;
+  var current = 0;
+  var lang = "ml";
+  try { lang = localStorage.getItem(LANG_KEY) || "ml"; } catch (e) {}
+
+  var viewer = document.getElementById("viewer");
+  var gridView = document.getElementById("grid");
+  var pageTitle = document.getElementById("pageTitle");
+  var pageWrap = document.getElementById("pageWrap");
+  var pageImg = document.getElementById("pageImg");
+  var counter = document.getElementById("counter");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var pagesBtn = document.getElementById("pagesBtn");
+  var backBtn = document.getElementById("backBtn");
+  var langBtn = document.getElementById("langBtn");
+  var editionDate = document.getElementById("editionDate");
+  var thumbGrid = document.getElementById("thumbGrid");
+
+  function t(ml, en) { return lang === "en" ? en : ml; }
+
+  function applyLang() {
     document.documentElement.lang = lang === "en" ? "en" : "ml";
     document.querySelectorAll("[data-ml]").forEach(function (el) {
       var v = el.getAttribute(lang === "en" ? "data-en" : "data-ml");
       if (v !== null) el.textContent = v;
     });
-    var btn = document.querySelector(".lang-toggle");
-    if (btn) {
-      btn.textContent = lang === "en" ? "മലയാളം" : "English";
-      btn.setAttribute("data-lang", lang);
-    }
+    langBtn.textContent = lang === "en" ? "മലയാളം" : "English";
+    renderCounter();
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
 
-  function setSize(size) {
-    document.documentElement.setAttribute("data-textsize", size);
-    document.querySelectorAll(".textsize button").forEach(function (b) {
-      b.classList.toggle("on", b.getAttribute("data-size") === size);
-    });
-    try { localStorage.setItem(SIZE_KEY, size); } catch (e) {}
+  function pageName(p) { return lang === "en" ? p.name_en : p.name_ml; }
+
+  function renderCounter() {
+    if (!data) return;
+    counter.textContent = lang === "en"
+      ? "Page " + (current + 1) + " of " + data.pages.length
+      : "പേജ് " + (current + 1) + " / " + data.pages.length;
   }
 
-  var lang = "ml", size = "normal";
-  try {
-    lang = localStorage.getItem(LANG_KEY) || "ml";
-    size = localStorage.getItem(SIZE_KEY) || "normal";
-  } catch (e) {}
-  setLang(lang);
-  setSize(size);
-
-  var toggle = document.querySelector(".lang-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      setLang(toggle.getAttribute("data-lang") === "ml" ? "en" : "ml");
-    });
-  }
-  document.querySelectorAll(".textsize button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      setSize(b.getAttribute("data-size"));
-    });
-  });
-
-  /* ---- In-page reader ---- */
-  var section = window.KK_SECTION || "top";
-  var newsPath = window.KK_NEWS || "news.json";
-  var stories = null;   // stories for this section, from news.json
-  var current = -1;
-
-  var listView = document.getElementById("list-view");
-  var reader = document.getElementById("reader");
-  var readerImg = document.getElementById("reader-img");
-  var readerTitle = document.getElementById("reader-title");
-  var readerTime = document.getElementById("reader-time");
-  var readerBody = document.getElementById("reader-body");
-  var prevBtn = document.getElementById("reader-prev");
-  var nextBtn = document.getElementById("reader-next");
-  var backBtn = document.getElementById("reader-back");
-  var zoom = document.getElementById("zoom");
-  var zoomImg = document.getElementById("zoom-img");
-  var zoomClose = document.getElementById("zoom-close");
-
-  function loadStories(cb) {
-    if (stories !== null) { cb(); return; }
-    fetch(newsPath).then(function (r) { return r.json(); }).then(function (d) {
-      stories = (d.sections && d.sections[section]) || [];
-      cb();
-    }).catch(function () { stories = []; cb(); });
-  }
-
-  /* Fallback story data from the card itself, if news.json is unavailable. */
-  function cardData(idx) {
-    var card = document.querySelector('.story[data-idx="' + idx + '"]');
-    if (!card) return null;
-    var img = card.querySelector(".photo img");
-    return {
-      title: (card.querySelector("h2") || {}).textContent || "",
-      summary: (card.querySelector("p") || {}).textContent || "",
-      image: img ? img.getAttribute("src") : "",
-      time: (card.querySelector("time") || {}).textContent || "",
-      body: []
-    };
-  }
-
-  function showStory(idx) {
-    loadStories(function () {
-      var item = (stories && stories[idx]) || cardData(idx);
-      if (!item) return;
-      current = idx;
-      readerImg.setAttribute("src", item.image || "");
-      readerTitle.textContent = item.title || "";
-      readerTime.textContent = item.time || "";
-      readerBody.innerHTML = "";
-      var paras = (item.body && item.body.length)
-        ? item.body
-        : (item.summary ? [item.summary] : []);
-      paras.forEach(function (p) {
-        var el = document.createElement("p");
-        el.textContent = p;
-        readerBody.appendChild(el);
-      });
-      var total = stories && stories.length
-        ? stories.length
-        : document.querySelectorAll(".story").length;
-      prevBtn.disabled = idx <= 0;
-      nextBtn.disabled = idx >= total - 1;
-      listView.hidden = true;
-      reader.hidden = false;
-      window.scrollTo(0, 0);
-    });
-  }
-
-  function closeReader() {
-    reader.hidden = true;
-    listView.hidden = false;
-    if (current >= 0) {
-      var card = document.querySelector('.story[data-idx="' + current + '"]');
-      if (card && card.scrollIntoView) card.scrollIntoView({ block: "nearest" });
+  function showPage(i) {
+    if (!data) return;
+    current = Math.max(0, Math.min(i, data.pages.length - 1));
+    var p = data.pages[current];
+    pageWrap.classList.remove("zoomed");
+    pageImg.setAttribute("src", p.image);
+    pageImg.setAttribute("alt", pageName(p));
+    pageTitle.textContent = pageName(p);
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === data.pages.length - 1;
+    renderCounter();
+    gridView.hidden = true;
+    viewer.hidden = false;
+    window.scrollTo(0, 0);
+    // Preload the next page so Next feels instant.
+    if (current + 1 < data.pages.length) {
+      var pre = new Image();
+      pre.src = data.pages[current + 1].image;
     }
-    current = -1;
   }
 
-  document.querySelectorAll(".story").forEach(function (card) {
-    var idx = parseInt(card.getAttribute("data-idx"), 10);
-    card.addEventListener("click", function () { showStory(idx); });
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        showStory(idx);
-      }
+  function showGrid() {
+    viewer.hidden = true;
+    gridView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function buildGrid() {
+    thumbGrid.innerHTML = "";
+    data.pages.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "thumb";
+      var img = document.createElement("img");
+      img.src = p.thumb;
+      img.alt = pageName(p);
+      img.loading = "lazy";
+      img.setAttribute("referrerpolicy", "no-referrer");
+      var name = document.createElement("div");
+      name.className = "thumb-name";
+      name.textContent = pageName(p);
+      var num = document.createElement("div");
+      num.className = "thumb-num";
+      num.textContent = t("പേജ് ", "Page ") + p.num;
+      b.appendChild(img);
+      b.appendChild(name);
+      b.appendChild(num);
+      b.addEventListener("click", function () { showPage(i); });
+      thumbGrid.appendChild(b);
     });
-  });
-
-  if (prevBtn) prevBtn.addEventListener("click", function () {
-    if (current > 0) showStory(current - 1);
-  });
-  if (nextBtn) nextBtn.addEventListener("click", function () {
-    showStory(current + 1);
-  });
-  if (backBtn) backBtn.addEventListener("click", closeReader);
-
-  /* ---- Photo zoom in place ---- */
-  if (readerImg) readerImg.addEventListener("click", function () {
-    var src = readerImg.getAttribute("src");
-    if (!src) return;
-    zoomImg.setAttribute("src", src);
-    zoom.hidden = false;
-  });
-  function closeZoom() {
-    zoom.hidden = true;
-    zoomImg.setAttribute("src", "");
   }
-  if (zoomClose) zoomClose.addEventListener("click", closeZoom);
-  if (zoom) zoom.addEventListener("click", function (e) {
-    if (e.target === zoom) closeZoom();
+
+  prevBtn.addEventListener("click", function () { showPage(current - 1); });
+  nextBtn.addEventListener("click", function () { showPage(current + 1); });
+  pagesBtn.addEventListener("click", showGrid);
+  backBtn.addEventListener("click", function () { showPage(current); });
+  langBtn.addEventListener("click", function () {
+    lang = lang === "ml" ? "en" : "ml";
+    applyLang();
+    if (data) {
+      pageTitle.textContent = pageName(data.pages[current]);
+      buildGrid();
+    }
+  });
+  // Tap the page image to toggle a zoomed view (pinch-zoom also works).
+  pageImg.addEventListener("click", function () {
+    pageWrap.classList.toggle("zoomed");
+  });
+
+  fetch("./pages.json").then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    editionDate.textContent = lang === "en" ? d.edition_date : d.edition_date_ml;
+    buildGrid();
+    applyLang();
+    showPage(0);
+  }).catch(function () {
+    pageTitle.textContent = t("പേജുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല", "Pages could not be loaded");
   });
 })();

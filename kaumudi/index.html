@@ -1,137 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ml">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>കേരള കൗമുദി — മുഖ്യം</title>
+<meta name="theme-color" content="#fdfbf7">
+<title>കേരള കൗമുദി — ഇ-പേപ്പർ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;700&family=Noto+Serif+Malayalam:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 </head>
-<body data-section="top">
+<body>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <a href="./" class="brand-name">കേരള കൗമുദി</a>
-      <span class="brand-date" data-ml="ഞായറാഴ്ച, 6 ഡിസംബർ 2026" data-en="Sunday, 6 December 2026">ഞായറാഴ്ച, 6 ഡിസംബർ 2026</span>
+      <span class="brand-name">കേരള കൗമുദി</span>
+      <span class="brand-date" id="editionDate"></span>
     </div>
     <div class="controls">
-      <div class="textsize" role="group" aria-label="Text size">
-        <button type="button" data-size="small" aria-label="Smaller text">A−</button>
-        <button type="button" data-size="normal" aria-label="Normal text" class="on">A</button>
-        <button type="button" data-size="large" aria-label="Larger text">A+</button>
-      </div>
-      <button type="button" class="lang-toggle" data-lang="ml" aria-label="Switch language">English</button>
+      <button id="pagesBtn" class="pill-btn" type="button" data-ml="പേജുകൾ" data-en="Pages">പേജുകൾ</button>
+      <button id="langBtn" class="pill-btn" type="button">English</button>
     </div>
   </div>
-  <nav class="sections" aria-label="Sections">
-        <a href="./" class="active" data-ml="മുഖ്യം" data-en="Top Stories">മുഖ്യം</a>
-        <a href="./kerala/" data-ml="കേരളം" data-en="Kerala">കേരളം</a>
-        <a href="./cinema/" data-ml="സിനിമ" data-en="Cinema">സിനിമ</a>
-        <a href="./lifestyle/" data-ml="ജീവിതശൈലി" data-en="Lifestyle">ജീവിതശൈലി</a>
-  </nav>
 </header>
-<main>
-  <div id="list-view">
-  <h1 data-ml="മുഖ്യം" data-en="Top Stories">മുഖ്യം</h1>
-  <p class="updated" data-ml="അവസാനം പുതുക്കിയത്: 12:26 AM" data-en="Last updated: 12:26 AM">അവസാനം പുതുക്കിയത്: 12:26 AM</p>
-  <div class="stories">
-<article class="story" data-idx="0" tabindex="0" role="button" aria-label="ഗുരുവായൂരിലേത് ഗ്യാസ് ചോർച്ച തന്നെ">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NTSR0398923/web/image/chennithala.1796490204.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>ഗുരുവായൂരിലേത് ഗ്യാസ് ചോർച്ച തന്നെ</h2>
-      <p>തൃശൂർ: ഗുരുവായൂർ ക്ഷേത്രത്തിനു സമീപത്തെ &#x27;സൂര്യമാധവം&quot; ഫ്‌ളാറ്റ് സമുച്ചയത്തിലുണ്ടായ പൊട്ടിത്തെറിക്കു കാരണം പൈപ്പ്‌ലൈൻ ഗ്യാസ് ചോർച്ച തന്നെയെന്ന് നിഗമനം. സ്ഥലം സന്ദർശിച്ച ആഭ്യന്തരമന്ത്രി രമേശ് ചെന്നിത്തലയും ഉന്നത പൊലീസ് ഉദ്യോഗസ്ഥരുമാണ് ഇക്കാര്യം വ്യക്തമാക്കിയത്.</p>
-      <time datetime="2026-12-06T00:20:00+05:30" data-ml="ഇന്ന്, 12:20 AM" data-en="Today, 12:20 AM">ഇന്ന്, 12:20 AM</time>
-    </article>
-<article class="story" data-idx="1" tabindex="0" role="button" aria-label="സ്മൃതിപഥത്തിൽ സ്മിത">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0722258/web/image/smitha-patil.1.4138191.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>സ്മൃതിപഥത്തിൽ സ്മിത</h2>
-      <p>സ്‌മിത പാട്ടീൽ വിടവാങ്ങിയിട്ട് 13ന് 40 വർഷം</p>
-      <time datetime="2026-12-06T00:19:00+05:30" data-ml="ഇന്ന്, 12:19 AM" data-en="Today, 12:19 AM">ഇന്ന്, 12:19 AM</time>
-    </article>
-<article class="story" data-idx="2" tabindex="0" role="button" aria-label="അതിമനോഹരം">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0722283/web/image/athimanoharam.1.4135906.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>അതിമനോഹരം</h2>
-      <p>മോഹൻലാൽ നായകനായി തരുൺമൂർത്തി സംവിധാനം ചെയ്യുന്ന അതിമനോഹരം ഡിസംബർ 24ന് റിലീസ് ചെയ്യും.</p>
-      <time datetime="2026-12-06T00:15:00+05:30" data-ml="ഇന്ന്, 12:15 AM" data-en="Today, 12:15 AM">ഇന്ന്, 12:15 AM</time>
-    </article>
-<article class="story" data-idx="3" tabindex="0" role="button" aria-label="തമിഴ്നാട്ടിൽ നരഭോജി കടുവ മൃഗശാലയിൽ നിന്ന് ചാടി സ്ഥലത്ത് റെഡ് അലേർട്ട്">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0723064/web/image/k.1.4139380.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>തമിഴ്നാട്ടിൽ നരഭോജി കടുവ മൃഗശാലയിൽ നിന്ന് ചാടി സ്ഥലത്ത് റെഡ് അലേർട്ട്</h2>
-      <p>ചെന്നൈ: തമിഴ്നാട്ടിലെ വണ്ടലൂർ അറിഗ്നർ അണ്ണാ സുവോളജിക്കൽ പാർക്കിൽ നിന്ന് 12 വയസുള്ള നരഭോജി കടുവയെ കാണാതായി.</p>
-      <time datetime="2026-12-06T00:14:47+05:30" data-ml="ഇന്ന്, 12:14 AM" data-en="Today, 12:14 AM">ഇന്ന്, 12:14 AM</time>
-    </article>
-<article class="story" data-idx="4" tabindex="0" role="button" aria-label="സ്പോട്ട് ബുക്കിംഗിന് വൻതിരക്ക് നിലയ്‌ക്കലിൽ വീണും ചവിട്ടേറ്റും തീ‌ർത്ഥാടകർ ബുക്കിംഗ് 5000 വീതവും കൗണ്ടറും കൂട്ടി">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NTVM0933517/web/image/sabarimala.1796485764.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>സ്പോട്ട് ബുക്കിംഗിന് വൻതിരക്ക് നിലയ്‌ക്കലിൽ വീണും ചവിട്ടേറ്റും തീ‌ർത്ഥാടകർ ബുക്കിംഗ് 5000 വീതവും കൗണ്ടറും കൂട്ടി</h2>
-      <p>നിലയ്ക്കൽ/തിരുവനന്തപുരം: നിലയ്ക്കലിൽ സ്പോട്ട് ബുക്കിംഗിന്റെ തിക്കിലും തിരക്കിലും ബാരിക്കേഡ് തകർന്നതോടെ വീണും ചവിട്ടേറ്റും നിരവധി തീർത്ഥാടകർക്ക് പരിക്കേറ്റു. ആ‌‌ർക്കും ഗുരുതരമല്ല.</p>
-      <time datetime="2026-12-06T00:14:00+05:30" data-ml="ഇന്ന്, 12:14 AM" data-en="Today, 12:14 AM">ഇന്ന്, 12:14 AM</time>
-    </article>
-<article class="story" data-idx="5" tabindex="0" role="button" aria-label="നിർമ്മൽ ഡബിളാ !">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0722136/web/image/nirmal.1.4135901.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>നിർമ്മൽ ഡബിളാ !</h2>
-      <p>രാമായണ മലയാളം പതിപ്പിന്റെ എഴുത്തുകാരനും ഡബ്ബിംഗ് ഡയറക്ടറുമായ എം.ആർ. നിർമ്മൽ സംസാരിക്കുന്നു</p>
-      <time datetime="2026-12-06T00:14:00+05:30" data-ml="ഇന്ന്, 12:14 AM" data-en="Today, 12:14 AM">ഇന്ന്, 12:14 AM</time>
-    </article>
-<article class="story" data-idx="6" tabindex="0" role="button" aria-label="ജീവന്മരണ പോരാട്ടത്തിന് ഗുകേഷ്">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0723143/web/image/gukesh.1.4139290.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>ജീവന്മരണ പോരാട്ടത്തിന് ഗുകേഷ്</h2>
-      <p>ജീവന്മരണ പോരാട്ടത്തിന് ഗുകേഷ്</p>
-      <time datetime="2026-12-06T00:12:00+05:30" data-ml="ഇന്ന്, 12:12 AM" data-en="Today, 12:12 AM">ഇന്ന്, 12:12 AM</time>
-    </article>
-<article class="story" data-idx="7" tabindex="0" role="button" aria-label="വനിതാ ഗുസ്തിയിൽ കാജൽ ധോചക് ലോക ഒന്നാം നമ്പർ">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0723109/web/image/kajal-dhojak.1796492514.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>വനിതാ ഗുസ്തിയിൽ കാജൽ ധോചക് ലോക ഒന്നാം നമ്പർ</h2>
-      <p>വനിതാ ഗുസ്തിയിൽ കാജൽ ധോചക് ലോക ഒന്നാം നമ്പർ</p>
-      <time datetime="2026-12-06T00:11:00+05:30" data-ml="ഇന്ന്, 12:11 AM" data-en="Today, 12:11 AM">ഇന്ന്, 12:11 AM</time>
-    </article>
-<article class="story" data-idx="8" tabindex="0" role="button" aria-label="സുരക്ഷാഭീഷണി നേരിടാൻ രാജ്യമാകെ ഇനി ക്യാമറക്കണ്ണിൽ">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NDLH0041728/web/image/cctv.1796488927.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>സുരക്ഷാഭീഷണി നേരിടാൻ രാജ്യമാകെ ഇനി ക്യാമറക്കണ്ണിൽ</h2>
-      <p>ന്യൂഡൽഹി: ആഭ്യന്തര സുരക്ഷാ വെല്ലുവിളികളും സംഘടിത കുറ്റകൃത്യങ്ങളും കാര്യക്ഷമമായി നേരിടാൻ രാജ്യവ്യാപക സി.സി.ടി.വി ശൃംഖല പ്രഖ്യാപിച്ച് കേന്ദ്ര സർക്കാർ. സംസ്ഥാനങ്ങളുമായി ഏകോപിപ്പിച്ച് പദ്ധതി നടപ്പാക്കും.</p>
-      <time datetime="2026-12-06T00:11:00+05:30" data-ml="ഇന്ന്, 12:11 AM" data-en="Today, 12:11 AM">ഇന്ന്, 12:11 AM</time>
-    </article>
-<article class="story" data-idx="9" tabindex="0" role="button" aria-label="കളിക്കളങ്ങളുടെ പേരിലെ കളികൾ">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0722544/web/image/sports-.1796492457.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>കളിക്കളങ്ങളുടെ പേരിലെ കളികൾ</h2>
-      <p>കളിക്കളങ്ങളുടെ പേരിലെ കളികൾ</p>
-      <time datetime="2026-12-06T00:10:00+05:30" data-ml="ഇന്ന്, 12:10 AM" data-en="Today, 12:10 AM">ഇന്ന്, 12:10 AM</time>
-    </article>
-<article class="story" data-idx="10" tabindex="0" role="button" aria-label="ചർച്ചിലിനെ പൂട്ടാൻ ബ്ലാസ്റ്റേഴ്‌സ്‌ ഇന്ന് കൊച്ചി​യി​ൽ">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NEKM0481644/web/image/isl.1796492258.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>ചർച്ചിലിനെ പൂട്ടാൻ ബ്ലാസ്റ്റേഴ്‌സ്‌ ഇന്ന് കൊച്ചി​യി​ൽ</h2>
-      <p>ചർച്ചിലിനെ പൂട്ടാൻ ബ്ലാസ്റ്റേഴ്‌സ്‌ ഇന്ന് കൊച്ചി​യി​ൽ</p>
-      <time datetime="2026-12-06T00:07:00+05:30" data-ml="ഇന്ന്, 12:07 AM" data-en="Today, 12:07 AM">ഇന്ന്, 12:07 AM</time>
-    </article>
-<article class="story" data-idx="11" tabindex="0" role="button" aria-label="ഇരുവരും ഒരുമിക്കുന്നത് ആദ്യം , രജനിയുടെ ധർമ്മനിൽ രാജ്‌ കിരൺ">
-      <div class="photo"><img src="https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0722991/web/image/rajkiran-.1796485151.webp" alt="" loading="lazy" referrerpolicy="no-referrer"></div>
-      <h2>ഇരുവരും ഒരുമിക്കുന്നത് ആദ്യം , രജനിയുടെ ധർമ്മനിൽ രാജ്‌ കിരൺ</h2>
-      <p>ആരാധകലോകം വൻ പ്രതീക്ഷയോടെ കാത്തിരിക്കുന്ന ധർമ്മൻ എന്ന രജനികാന്ത് ചിത്രത്തിൽ മുതിർന്ന തമിഴ്‌ നടൻ രാജ്‌ കിരൺ.</p>
-      <time datetime="2026-12-06T00:05:00+05:30" data-ml="ഇന്ന്, 12:05 AM" data-en="Today, 12:05 AM">ഇന്ന്, 12:05 AM</time>
-    </article>
+
+<main id="viewer">
+  <h1 class="page-title" id="pageTitle"></h1>
+  <div class="page-wrap" id="pageWrap">
+    <img id="pageImg" alt="" referrerpolicy="no-referrer">
   </div>
-  </div>
-  <section id="reader" hidden aria-label="Article">
-    <div class="reader-photo"><img id="reader-img" src="" alt=""></div>
-    <h2 id="reader-title"></h2>
-    <time id="reader-time"></time>
-    <div id="reader-body"></div>
-    <nav class="reader-nav" aria-label="Next and previous story">
-      <button id="reader-prev" type="button" data-ml="← മുമ്പത്തെ" data-en="← Previous">← മുമ്പത്തെ</button>
-      <button id="reader-next" type="button" data-ml="അടുത്തത് →" data-en="Next →">അടുത്തത് →</button>
-    </nav>
-    <button id="reader-back" type="button" class="reader-back" data-ml="പട്ടികയിലേക്ക്" data-en="Back to list">പട്ടികയിലേക്ക്</button>
-  </section>
-  <footer>
-    <p>വാർത്തകൾ: കേരള കൗമുദി</p>
-  </footer>
+  <p class="hint" data-ml="ചിത്രത്തിൽ തൊട്ടാൽ വലുതാകും. വിരലുകൾ കൊണ്ട് വലുതാക്കി വായിക്കാം." data-en="Tap the page to zoom in. Pinch to read closer.">ചിത്രത്തിൽ തൊട്ടാൽ വലുതാകും. വിരലുകൾ കൊണ്ട് വലുതാക്കി വായിക്കാം.</p>
+  <nav class="pager" aria-label="Page navigation">
+    <button id="prevBtn" class="nav-btn" type="button" data-ml="← മുമ്പത്തെ പേജ്" data-en="← Previous page">← മുമ്പത്തെ പേജ്</button>
+    <div class="counter" id="counter"></div>
+    <button id="nextBtn" class="nav-btn" type="button" data-ml="അടുത്ത പേജ് →" data-en="Next page →">അടുത്ത പേജ് →</button>
+  </nav>
 </main>
-<div id="zoom" hidden>
-  <button id="zoom-close" type="button" aria-label="Close">×</button>
-  <img id="zoom-img" src="" alt="">
-</div>
-<script>var KK_SECTION="top";var KK_NEWS="news.json";</script>
+
+<main id="grid" hidden>
+  <h1 class="page-title" data-ml="എല്ലാ പേജുകളും" data-en="All pages">എല്ലാ പേജുകളും</h1>
+  <div class="thumb-grid" id="thumbGrid"></div>
+  <button id="backBtn" class="nav-btn back-btn" type="button" data-ml="← തിരികെ" data-en="← Back">← തിരികെ</button>
+</main>
+
+<footer class="credit">കേരള കൗമുദി</footer>
 <script src="./app.js"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
-/* Kaumudi — easy-read news for grandma. Light mode only. One column. */
+/* Kaumudi — e-paper viewer for grandma. Light mode only. One page at a time.
+   No external links anywhere. Tap the page to zoom; pinch-zoom always works.
+   Big Malayalam Previous / Next page buttons at the bottom. */
 :root {
   --bg: #fdfbf7;
   --ink: #1a1a1a;
@@ -8,9 +10,6 @@
   --card: #ffffff;
 }
 * { box-sizing: border-box; }
-html { font-size: 100%; }
-html[data-textsize="small"] { font-size: 92%; }
-html[data-textsize="large"] { font-size: 118%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -19,8 +18,8 @@ body {
   font-size: 1.25rem;
   line-height: 1.7;
 }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { font-family: inherit; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* Top bar */
 .topbar {
@@ -33,7 +32,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .topbar-inner {
   max-width: 760px;
   margin: 0 auto;
-  padding: 0.9rem 1.25rem 0.4rem;
+  padding: 0.9rem 1.25rem;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -47,123 +46,56 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   color: var(--accent);
   display: block;
 }
-.brand-date {
-  font-size: 1rem;
-  color: var(--muted);
-}
+.brand-date { font-size: 1rem; color: var(--muted); }
 .controls { display: flex; align-items: center; gap: 0.6rem; padding-top: 0.3rem; }
-.textsize { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.textsize button {
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 1rem;
-  padding: 0.35rem 0.6rem;
-  cursor: pointer;
-}
-.textsize button.on { background: var(--ink); color: var(--bg); }
-.lang-toggle {
+.pill-btn {
   border: 1px solid var(--ink);
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-family: inherit;
-  font-size: 1rem;
-  padding: 0.35rem 0.9rem;
+  font-size: 1.05rem;
+  padding: 0.45rem 1rem;
   cursor: pointer;
+  min-height: 44px;
 }
 
-/* Section nav */
-.sections {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0.4rem 1.25rem 0.7rem;
-  display: flex;
-  gap: 1.4rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.sections a {
-  font-size: 1.15rem;
-  color: var(--muted);
-  white-space: nowrap;
-  padding-bottom: 0.15rem;
-  border-bottom: 3px solid transparent;
-}
-.sections a.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
-
-/* Stories */
+/* Main */
 main { max-width: 760px; margin: 0 auto; padding: 1.2rem 1.25rem 3rem; }
-h1 {
+main[hidden] { display: none; }
+.page-title {
   font-family: "Noto Serif Malayalam", Georgia, serif;
   font-size: 1.8rem;
-  margin: 0.4rem 0 0;
+  margin: 0.4rem 0 1rem;
   line-height: 1.3;
 }
-.updated { color: var(--muted); font-size: 1rem; margin: 0.2rem 0 1.4rem; }
-.stories { display: flex; flex-direction: column; gap: 2.2rem; }
-.story { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.story a { display: block; }
-.photo { aspect-ratio: 16 / 9; background: #efe9dd; overflow: hidden; }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.no-photo { width: 100%; height: 100%; background: #efe9dd; }
-.story h2 {
-  font-family: "Noto Serif Malayalam", Georgia, serif;
-  font-size: 1.75rem;
-  line-height: 1.35;
-  margin: 1rem 1.2rem 0.4rem;
-}
-.story p { margin: 0 1.2rem 0.6rem; color: #33302c; }
-.story time { display: block; margin: 0 1.2rem 1.1rem; font-size: 1rem; color: var(--muted); }
 
-/* Footer */
-footer {
-  margin-top: 3rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-  text-align: center;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-footer a { text-decoration: underline; }
-
-@media (max-width: 520px) {
-  body { font-size: 1.15rem; }
-  .brand-name { font-size: 1.55rem; }
-  .story h2 { font-size: 1.5rem; }
-  .topbar-inner { flex-wrap: wrap; }
-  #reader h2 { font-size: 1.7rem; }
-  .reader-nav button { font-size: 1.1rem; }
-}
-
-/* Story cards are tappable — they open the in-page reader, not a link. */
-.story { cursor: pointer; }
-
-/* Reader view */
-#reader[hidden] { display: none; }
-.reader-photo { margin: 0.6rem 0 1rem; }
-.reader-photo img {
-  width: 100%;
+/* The page image: full width, scrollable container, tap to zoom. */
+.page-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 14px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 78vh;
+}
+.page-wrap img {
+  width: 100%;
   display: block;
   cursor: zoom-in;
+  touch-action: pan-x pan-y;
 }
-#reader h2 {
-  font-family: "Noto Serif Malayalam", Georgia, serif;
-  font-size: 2rem;
-  line-height: 1.35;
-  margin: 0 0 0.4rem;
-}
-#reader-time { display: block; color: var(--muted); font-size: 1.05rem; margin-bottom: 1.2rem; }
-#reader-body p { margin: 0 0 1.3rem; color: #2a2723; }
+.page-wrap.zoomed img { width: 220%; max-width: none; cursor: zoom-out; }
+.hint { color: var(--muted); font-size: 1.05rem; text-align: center; margin: 0.8rem 0 1.4rem; }
 
-/* Big Next / Back buttons */
-.reader-nav { display: flex; gap: 1rem; margin: 2.4rem 0 1rem; }
-.reader-nav button {
+/* Big Previous / Next buttons */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-btn {
   flex: 1;
   min-height: 56px;
-  font-family: inherit;
   font-size: 1.25rem;
   font-weight: 700;
   border: 2px solid var(--ink);
@@ -173,44 +105,60 @@ footer a { text-decoration: underline; }
   cursor: pointer;
   padding: 0.6rem 0.5rem;
 }
-.reader-nav button:disabled { opacity: 0.35; cursor: default; }
-.reader-back {
-  display: block;
-  width: 100%;
-  min-height: 56px;
-  font-family: inherit;
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+.counter {
   font-size: 1.15rem;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  padding: 0.6rem 0.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--muted);
 }
 
-/* Photo zoom overlay */
-#zoom {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.92);
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Pages grid */
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
 }
-#zoom[hidden] { display: none; }
-#zoom img { max-width: 96vw; max-height: 92vh; object-fit: contain; }
-#zoom-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  font-size: 2.4rem;
-  line-height: 1;
+.thumb {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 0.6rem;
   cursor: pointer;
+  text-align: center;
+}
+.thumb img { width: 100%; display: block; border-radius: 6px; }
+.thumb .thumb-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+.thumb .thumb-num { font-size: 0.95rem; color: var(--muted); }
+.back-btn {
+  display: block;
+  width: 100%;
+  margin-top: 2rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Footer: plain text credit, no link. */
+.credit {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 1.15rem; }
+  .brand-name { font-size: 1.55rem; }
+  .page-title { font-size: 1.55rem; }
+  .nav-btn { font-size: 1.1rem; }
+  .thumb-grid { grid-template-columns: repeat(2, 1fr); }
+  .topbar-inner { flex-wrap: wrap; }
 }
