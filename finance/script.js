@@ -7,9 +7,6 @@ if (!reducedMotion) {
   let scrollFrame = 0;
   const updateHeroMotion = () => {
     const progress = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * .72)));
-    const reveal = Math.min(1, Math.max(0, (progress - .08) / .22));
-    hero.style.setProperty('--quiz-shift', `${(1 - reveal) * 28}px`);
-    hero.style.setProperty('--quiz-opacity', reveal.toFixed(3));
     hero.style.setProperty('--title-shift', `${progress * -34}px`);
     scrollFrame = 0;
   };
@@ -18,6 +15,23 @@ if (!reducedMotion) {
   }, { passive: true });
   window.addEventListener('resize', updateHeroMotion, { passive: true });
   updateHeroMotion();
+}
+
+const wordSwitch = document.querySelector('.word-switch');
+if (wordSwitch) {
+  const primary = wordSwitch.querySelector('.word-primary');
+  const easter = wordSwitch.querySelector('.word-easter');
+  const measureWords = () => {
+    wordSwitch.style.setProperty('--sense-width', `${primary.getBoundingClientRect().width}px`);
+    wordSwitch.style.setProperty('--cents-width', `${easter.getBoundingClientRect().width}px`);
+  };
+  measureWords();
+  window.addEventListener('resize', measureWords, { passive: true });
+  wordSwitch.addEventListener('click', () => {
+    const isCents = wordSwitch.classList.toggle('is-cents');
+    wordSwitch.setAttribute('aria-pressed', String(isCents));
+    wordSwitch.setAttribute('aria-label', isCents ? 'Show Sense' : 'Show Cents');
+  });
 }
 
 const quizModal = document.querySelector('#quiz-modal');
@@ -42,6 +56,11 @@ function closeQuiz() {
 
 document.querySelectorAll('[data-open-quiz]').forEach(button => button.addEventListener('click', openQuiz));
 document.querySelectorAll('[data-close-quiz]').forEach(button => button.addEventListener('click', closeQuiz));
+
+if (new URLSearchParams(window.location.search).get('quiz') === 'open') {
+  window.history.replaceState({}, '', window.location.pathname);
+  requestAnimationFrame(openQuiz);
+}
 
 document.addEventListener('keydown', event => {
   if (quizModal.getAttribute('aria-hidden') === 'true') return;
@@ -112,34 +131,34 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const questions = [
-  ['emergency-fund','What is an emergency fund?','Money set aside for unexpected expenses.',['Money set aside for unexpected expenses.','A retirement account.','A credit-card limit.','A type of insurance.']],
-  ['emergency-fund','Which expense belongs in an emergency-fund target?','Essential monthly expenses.',['Essential monthly expenses.','A luxury vacation.','Expected investment returns.','Credit limits.']],
-  ['apr','What does APR describe on a credit card?','The annualized cost of borrowing.',['The annualized cost of borrowing.','A spending limit.','A credit score.','A reward rate.']],
-  ['apr','Why can minimum payments be expensive?','They can extend repayment and increase total interest.',['They can extend repayment and increase total interest.','They erase interest.','They close the account.','They reduce the APR to zero.']],
-  ['credit-utilization','A balance rises while the limit stays fixed. What changes?','Credit utilization increases.',['Credit utilization increases.','Utilization decreases.','The limit doubles.','Nothing changes.']],
-  ['credit-utilization','A $500 balance on a $2,000 limit equals what utilization?','25%.',['25%.','10%.','40%.','75%.']],
-  ['compound-growth','What is compound growth?','Growth on the original amount and prior growth.',['Growth on the original amount and prior growth.','A bank fee.','A fixed payment.','A tax.']],
-  ['compound-growth','Which input most directly gives compounding more time?','Starting earlier.',['Starting earlier.','Checking daily.','Using one stock.','Ignoring fees.']],
-  ['diversification','What is diversification?','Spreading exposure across different assets.',['Spreading exposure across different assets.','Owning one stock.','Eliminating all risk.','Keeping everything in cash.']],
-  ['diversification','What risk does diversification address most directly?','Dependence on one investment outcome.',['Dependence on one investment outcome.','All market losses.','Inflation entirely.','Every possible fee.']],
-  ['index-fund','Which is generally more diversified?','A broad index fund.',['A broad index fund.','One company stock.','They are identical.','A single bond.']],
-  ['index-fund','What should you check before buying an index fund?','Its index, holdings, and fees.',['Its index, holdings, and fees.','Only its name.','Yesterday’s price only.','The logo color.']],
-  ['inflation','What does inflation reduce over time?','Purchasing power.',['Purchasing power.','The number of dollars in every account.','All debt balances.','Every interest rate.']],
-  ['inflation','Why use today’s dollars in a long plan?','To compare future money with current purchasing power.',['To compare future money with current purchasing power.','To guarantee a return.','To remove taxes.','To raise a credit limit.']],
-  ['roth-ira','How is a Roth IRA generally funded?','With after-tax contributions.',['With after-tax contributions.','Only employer money.','With a mortgage.','With pre-tax payroll tax.']],
-  ['roth-ira','What still must be selected inside an IRA?','Investments.',['Investments.','A credit limit.','A rent payment.','An insurance deductible.']],
-  ['401k','What is a 401(k)?','An employer-sponsored retirement plan.',['An employer-sponsored retirement plan.','A credit score.','An emergency loan.','A bank fee.']],
-  ['401k','Why does an employer match matter?','It can add employer contributions when requirements are met.',['It can add employer contributions when requirements are met.','It guarantees profits.','It removes every fee.','It replaces a salary.']],
-  ['529-plan','What is a 529 plan generally used for?','Qualified education expenses.',['Qualified education expenses.','Home repairs only.','Card rewards.','Auto insurance.']],
-  ['529-plan','What varies among 529 plans?','Fees, investments, and potential state incentives.',['Fees, investments, and potential state incentives.','The definition of money.','Federal currency.','Credit-card APR.']],
-  ['net-worth','How is net worth calculated?','Assets minus debts.',['Assets minus debts.','Income minus taxes.','Credit limit minus balance.','Savings plus salary.']],
-  ['net-worth','What is net worth best understood as?','A financial snapshot, not personal worth.',['A financial snapshot, not personal worth.','A permanent score.','Annual income.','A credit report.']],
-  ['budget','What is a budget primarily used for?','Planning how income will be used.',['Planning how income will be used.','Predicting markets.','Avoiding every purchase.','Calculating a credit score.']],
-  ['budget','Why can a high salary still feel tight?','Expenses and debt can rise faster than income.',['Expenses and debt can rise faster than income.','Taxes disappear.','Limits always rise.','High salaries prevent stress.']],
-  ['saving','What distinguishes saving from investing?','Saving prioritizes access; investing accepts risk for potential growth.',['Saving prioritizes access; investing accepts risk for potential growth.','They are identical.','Investing is risk-free.','Saving always earns more.']],
-  ['saving','Which goal often fits cash savings better than volatile investments?','A near-term emergency reserve.',['A near-term emergency reserve.','A 40-year retirement goal only.','Speculation.','A credit limit increase.']],
-  ['diversification','Which statement about risk is accurate?','Risk depends on the investment, goal, time, and diversification.',['Risk depends on the investment, goal, time, and diversification.','All investments share one risk.','Risk only matters in retirement.','Diversification guarantees profit.']],
-  ['apr','What makes recurring new card charges dangerous during payoff?','They can offset payments and extend the debt.',['They can offset payments and extend the debt.','They reduce APR.','They increase savings.','They erase prior interest.']]
+  ['emergency-fund','Your car needs a surprise $600 repair. Which money is meant for this?','A dedicated emergency fund',['A dedicated emergency fund','A vacation savings fund','A retirement account','A store credit card']],
+  ['emergency-fund','When setting an emergency-fund target, which costs matter most?','Essential monthly expenses',['Essential monthly expenses','Occasional luxury purchases','Future investment gains','Available credit limits']],
+  ['apr','You may carry a card balance. Which number helps compare its cost?','The card APR',['The card APR','The reward rate','The credit limit','The statement date']],
+  ['apr','Why can paying only the card minimum keep you in debt longer?','More interest keeps adding',['More interest keeps adding','The limit resets monthly','Rewards stop earning','The account closes early']],
+  ['credit-utilization','Your card balance rises, but its limit stays the same. What happens?','Utilization goes up',['Utilization goes up','Utilization goes down','The limit goes up','The score stays fixed']],
+  ['credit-utilization','You owe $500 on a card with a $2,000 limit. What is the utilization?','25%',['25%','10%','40%','75%']],
+  ['compound-growth','Two people invest the same monthly amount. Who usually benefits more from compounding?','The person who starts earlier',['The person who starts earlier','The person who checks daily','The person with one stock','The person who trades often']],
+  ['compound-growth','What makes compound growth different from simple growth?','Prior growth can earn more',['Prior growth can earn more','Fees disappear over time','Returns become guaranteed','Taxes are always avoided']],
+  ['diversification','Most of your investments are in one company. What would improve diversification?','Adding different assets',['Adding different assets','Buying more of it','Checking the price often','Moving it to one sector']],
+  ['diversification','What problem does diversification help reduce?','Reliance on one outcome',['Reliance on one outcome','Every possible market loss','All effects of inflation','Every investment fee']],
+  ['index-fund','Which choice usually spreads money across more companies?','A broad index fund',['A broad index fund','One company stock','One corporate bond','Cash in one account']],
+  ['index-fund','Before choosing an index fund, what is most useful to compare?','Holdings and fees',['Holdings and fees','Logo and fund name','Yesterday and today','App color and layout']],
+  ['inflation','Your grocery budget buys less than it did last year. What is likely at work?','Rising prices',['Rising prices','Falling credit limits','Lower account access','Faster compounding']],
+  ['inflation','Why should a long-term savings goal account for inflation?','Future costs may be higher',['Future costs may be higher','Returns become guaranteed','Taxes disappear later','Credit limits may rise']],
+  ['roth-ira','Which money generally goes into a Roth IRA?','Money already taxed',['Money already taxed','Only employer money','Money from a mortgage','Untaxed card rewards']],
+  ['roth-ira','After opening an IRA, what decision still needs to be made?','Which investments to hold',['Which investments to hold','Which credit limit to use','Which rent date to pick','Which deductible to raise']],
+  ['401k','Your employer offers a 401(k). What is it designed to support?','Retirement saving',['Retirement saving','Emergency borrowing','Credit score tracking','Monthly bill payment']],
+  ['401k','Why is an employer match worth checking before setting your contribution?','It may add employer money',['It may add employer money','It guarantees investment gains','It removes every account fee','It replaces your paycheck']],
+  ['529-plan','A family is saving for future education costs. Which account is built for that goal?','A 529 plan',['A 529 plan','A checking account','A credit card','An auto loan']],
+  ['529-plan','When comparing 529 plans, what should you look at?','Fees and investment choices',['Fees and investment choices','Card limits and rewards','Rent and utility costs','Insurance and deductibles']],
+  ['net-worth','You have $20,000 in assets and $7,000 in debt. What is your net worth?','$13,000',['$13,000','$27,000','$20,000','$7,000']],
+  ['net-worth','What is the healthiest way to think about net worth?','A financial snapshot',['A financial snapshot','A measure of character','A permanent score','A yearly salary']],
+  ['budget','You are paid Friday. What can a budget help you decide first?','Where the money should go',['Where the money should go','Which market will rise','How to avoid all spending','When a score will change']],
+  ['budget','Your income rose, but money still feels tight. What should you review?','Spending and debt payments',['Spending and debt payments','Only your credit limit','Only investment headlines','Your bank logo']],
+  ['saving','You need the money for rent in three months. Where is it generally safer?','Accessible cash savings',['Accessible cash savings','A volatile stock fund','A long-term retirement plan','A single company stock']],
+  ['saving','What tradeoff usually separates investing from saving?','More risk for possible growth',['More risk for possible growth','More access with no risk','Guaranteed gains every year','No change in value']],
+  ['diversification','Which plan best matches a diversified approach?','Mixing assets for the goal',['Mixing assets for the goal','Picking one recent winner','Avoiding every investment','Following one online tip']],
+  ['apr','You are paying off a card. Why can new purchases slow the plan?','They add to the balance',['They add to the balance','They lower the APR','They raise your savings','They erase old interest']]
 ].map(([concept,q,correct,options])=>({concept,q,correct,options}));
 
 function shuffle(items) {
@@ -190,12 +209,12 @@ function renderQuestion() {
       if (isCorrect) {
         score += 1;
         button.classList.add('correct');
-        feedbackEl.textContent = 'Correct.';
+        feedbackEl.textContent = '';
       } else {
         missedConcepts[item.concept] = (missedConcepts[item.concept] || 0) + 1;
         button.classList.add('incorrect');
         [...answersEl.children].find(answer => answer.textContent === item.correct)?.classList.add('correct');
-        feedbackEl.textContent = item.correct;
+        feedbackEl.textContent = '';
       }
       document.querySelector('#quiz-score').textContent = `${score} correct`;
       nextButton.classList.remove('hidden');
@@ -242,7 +261,7 @@ function clearConfetti() {
 function launchConfetti() {
   if (reducedMotion) return;
   clearConfetti();
-  const colors = ['#B89558', '#32658A', '#66806A', '#A87578', '#EEE4D2'];
+  const colors = ['#A7BFC0', '#73758C', '#7E969A', '#754F52', '#D8C7B9'];
   const originX = window.innerWidth / 2;
   const originY = Math.min(window.innerHeight * .28, 230);
   const particles = Array.from({ length: 84 }, (_, index) => {

@@ -3,21 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#06182A">
+  <meta name="theme-color" content="#2F4559">
   <meta name="description" content="Interactive financial literacy by Abdullah Rayees.">
   <title>Financial Literacy — Abdullah Rayees</title>
   <link rel="icon" href="assets/favicon.ico">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script>
+  <link rel="stylesheet" href="styles.css?v=39">
 </head>
-<body>
+<body id="top">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="top-logo" href="./" aria-label="Financial Literacy home"><img src="assets/AR_mark_navy_1024.png" alt=""></a>
       <nav aria-label="Primary navigation">
-        <a href="learn/">Learn</a>
+        <a class="nav-learn" href="learn/">Learn</a>
         <button class="nav-quiz" type="button" data-open-quiz>Quiz</button>
-        <a href="games/">Play</a>
-        <a href="tools/">Tools</a>
+        <a class="nav-play" href="games/">Play</a>
+        <a class="nav-tools" href="tools/">Tools</a>
+        <button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button>
       </nav>
     </div>
   </header>
@@ -25,20 +28,19 @@
   <main>
     <section class="hero-home">
       <div class="page-width hero-title">
-        <h1 class="editorial-title">
-          <span class="title-line"><span>Financial</span></span>
-          <span class="title-line title-line-two"><span>Literacy <em>101</em></span></span>
+        <h1 class="editorial-title money-title" aria-label="Make money make sense">
+          <span class="title-line"><span>Make Money</span></span>
+          <span class="title-line title-line-two"><span>Make <button class="word-switch" type="button" aria-label="Show Cents" aria-pressed="false"><span class="word-primary">Sense</span><span class="word-easter">Cents</span></button></span></span>
         </h1>
-        <div class="hero-scroll-cue" aria-hidden="true"><span></span><small>Scroll</small></div>
-        <button class="hero-quiz-link" type="button" data-open-quiz>
-          <span>How well do you know your finances?</span>
+        <button class="hero-quiz-prompt" type="button" data-open-quiz>
+          <span>Think you know your finances?</span>
           <strong>Take the quiz</strong>
-          <i aria-hidden="true">↓</i>
         </button>
       </div>
     </section>
 
     <section class="stats-section page-width reveal" aria-label="Financial literacy statistics">
+      <h2 class="stats-intro">Why does it matter?</h2>
       <div class="stats-grid">
         <a class="stat stat-atlantic" href="https://www.federalreserve.gov/publications/2025-economic-well-being-of-us-households-in-2024-savings-and-investments.htm" target="_blank" rel="noreferrer">
           <span class="stat-shape shape-circle" aria-hidden="true"></span>
@@ -101,12 +103,7 @@
       </div>
     </section>
 
-    <section class="quiz-invite reveal" id="quiz">
-      <div class="page-width quiz-invite-inner">
-        <h2>How well do you know your finances?</h2>
-        <button class="quiz-launch-button" type="button" data-open-quiz>Take the quiz</button>
-      </div>
-    </section>
+    <div class="back-top-wrap reveal reveal-delayed"><a class="back-top" href="#top">Back to the top</a></div>
   </main>
 
   <div class="quiz-modal" id="quiz-modal" aria-hidden="true">
@@ -114,7 +111,7 @@
     <section class="quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title" tabindex="-1">
       <header class="quiz-dialog-header">
         <h2 id="quiz-modal-title">How well do you know your finances?</h2>
-        <button class="quiz-close" type="button" aria-label="Close quiz" data-close-quiz>×</button>
+        <button class="quiz-close" type="button" aria-label="Close quiz" data-close-quiz><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </header>
       <div class="quiz-dialog-body">
         <div class="quiz-panel" id="quiz-panel">
@@ -145,9 +142,10 @@
 
   <footer class="site-footer">
     <a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="assets/AR_mark_navy_1024.png" alt=""></a>
-    <p>Not financial advice. Educational content only.</p>
+    <p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p>
   </footer>
 
-  <script src="script.js?v=23"></script>
+  <script src="theme.js?v=5"></script>
+  <script src="script.js?v=37"></script>
 </body>
 </html>
