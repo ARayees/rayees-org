@@ -1,11 +1,13 @@
 /* Kaumudi e-paper viewer.
-   One page image at a time, big Malayalam Previous / Next buttons,
+   One page image at a time, big Previous / Next page buttons,
    a Pages grid of thumbnails, tap-to-zoom on the page image.
-   Language toggle translates ONLY small UI words (Pages, Previous, Next,
-   Back, Page X of N, the zoom hint). Page content is images.
+   Language toggle translates ALL UI text (header, date, buttons, counter,
+   hint, grid title, page names, footer). Default is Malayalam.
    No external links anywhere on the site. */
 (function () {
   var LANG_KEY = "kk-lang";
+  var EN_MONTHS = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
 
   var data = null;
   var current = 0;
@@ -28,18 +30,37 @@
 
   function t(ml, en) { return lang === "en" ? en : ml; }
 
+  // "FRONT PAGE" -> "Front Page" (pages.json stores English names in caps).
+  function titleCase(s) {
+    return s.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); });
+  }
+
+  // Edition date: Malayalam string from pages.json, or "5 December 2026".
+  function renderDate() {
+    if (!data) return;
+    if (lang === "en") {
+      var parts = data.edition_date.split("-");
+      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+      editionDate.textContent = d + " " + EN_MONTHS[m - 1] + " " + y;
+    } else {
+      editionDate.textContent = data.edition_date_ml;
+    }
+  }
+
   function applyLang() {
     document.documentElement.lang = lang === "en" ? "en" : "ml";
     document.querySelectorAll("[data-ml]").forEach(function (el) {
       var v = el.getAttribute(lang === "en" ? "data-en" : "data-ml");
       if (v !== null) el.textContent = v;
     });
-    langBtn.textContent = lang === "en" ? "മലയാളം" : "English";
+    // Small discreet toggle: shows the language you can switch TO.
+    langBtn.textContent = lang === "en" ? "മല" : "EN";
+    renderDate();
     renderCounter();
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
 
-  function pageName(p) { return lang === "en" ? p.name_en : p.name_ml; }
+  function pageName(p) { return lang === "en" ? titleCase(p.name_en) : p.name_ml; }
 
   function renderCounter() {
     if (!data) return;
@@ -119,7 +140,6 @@
 
   fetch("./pages.json").then(function (r) { return r.json(); }).then(function (d) {
     data = d;
-    editionDate.textContent = lang === "en" ? d.edition_date : d.edition_date_ml;
     buildGrid();
     applyLang();
     showPage(0);
