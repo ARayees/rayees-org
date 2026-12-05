@@ -21,6 +21,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach(button => {
 
 syncThemeControls();
 
+// Add each new learn topic, tool, or game here to keep site-wide search complete.
 const searchTopics = [
   ['Emergency fund', 'Learn · Saving', 'learn/#emergency-fund'],
   ['Cash flow', 'Learn · Foundation', 'learn/#budget'],
@@ -36,15 +37,13 @@ const searchTopics = [
   ['401(k)', 'Learn · Retirement', 'learn/#401k'],
   ['529 plans', 'Learn · Planning', 'learn/#529-plan'],
   ['Quiz', 'Quiz · 15 questions', '?quiz=open'],
-  ['Financial literacy quiz', 'Quiz · 15 questions', '?quiz=open'],
-  ['Decision lab', 'Play · Financial decisions', 'games/'],
-  ['Games', 'Play · Decision lab', 'games/'],
-  ['Compound growth calculator', 'Tools · Investing', 'tools/'],
+  ['Decision lab', 'Game · Financial decisions', 'games/'],
+  ['Compound growth', 'Tool · Investing', 'tools/'],
   ['Credit payoff', 'Tools · Credit', 'tools/'],
   ['Savings goal', 'Tools · Saving', 'tools/'],
+  ['Emergency fund', 'Tool · Saving', 'tools/'],
   ['Retirement runway', 'Tools · Retirement', 'tools/'],
-  ['Debt-to-income', 'Tools · Cash flow', 'tools/'],
-  ['Tools', 'Tools · Financial planning', 'tools/']
+  ['Debt-to-income', 'Tool · Cash flow', 'tools/']
 ];
 
 const financeRoot = document.querySelector('.top-logo')?.href || new URL('./', window.location.href).href;
@@ -57,7 +56,7 @@ searchModal.innerHTML = `
     <div class="search-head">
       <label>
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
-        <span class="search-input-wrap"><span class="search-completion" aria-hidden="true"></span><input type="search" placeholder="Search concepts" autocomplete="off" aria-label="Search concepts"></span>
+        <span class="search-input-wrap"><span class="search-completion" aria-hidden="true"></span><input type="search" placeholder="Search the site" autocomplete="off" aria-label="Search the site"></span>
       </label>
       <button class="search-close" type="button" aria-label="Close search" data-close-search><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
@@ -96,11 +95,11 @@ function renderSearchResults(query = '') {
 }
 
 function openSearch() {
-  renderSearchResults();
   searchInput.value = '';
+  renderSearchResults();
   searchModal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
-  window.requestAnimationFrame(() => searchInput.focus());
+  searchInput.focus({ preventScroll: true });
 }
 
 function closeSearch() {

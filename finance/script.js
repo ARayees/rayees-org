@@ -242,7 +242,7 @@ function showResult() {
   const recommendationEl = document.querySelector('#result-recommendations');
   if (recommendations.length) {
     const labels = {'emergency-fund':'Emergency fund','credit-utilization':'Credit utilization','apr':'APR','compound-growth':'Compound growth','diversification':'Diversification','index-fund':'Index funds','inflation':'Inflation','roth-ira':'Roth IRA','401k':'401(k)','529-plan':'529 plans','net-worth':'Net worth','budget':'Cash flow','saving':'Saving vs. investing'};
-    recommendationEl.innerHTML = recommendations.map(([concept,count]) => `<a href="learn/#${concept}"><span>${count} missed</span><strong>Learn about ${labels[concept]}</strong></a>`).join('');
+    recommendationEl.innerHTML = recommendations.map(([concept]) => `<a href="learn/#${concept}">Learn about ${labels[concept]}</a>`).join('');
     learning.classList.remove('hidden');
   } else learning.classList.add('hidden');
   quizDialogBody.scrollTop = 0;
