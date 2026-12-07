@@ -733,9 +733,9 @@ window.addEventListener('hashchange', () => {
 
 /* ---------- init ---------- */
 renderControls();
-const searchInput = $('#lesson-search');
-if (searchInput) {
-  searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderBrowser(); });
+const lessonSearchInput = $('#lesson-search');
+if (lessonSearchInput) {
+  lessonSearchInput.addEventListener('input', e => { searchQuery = e.target.value; renderBrowser(); });
 }
 const initial = hashId();
 if (initial) {
