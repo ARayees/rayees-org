@@ -8,9 +8,26 @@
     content="width=device-width, initial-scale=1, viewport-fit=cover"
   >
 
-  <meta name="theme-color" content="#eee6d8">
+  <meta name="theme-color" content="#D8C7B9">
 
   <title>Abdullah Rayees</title>
+
+  <!-- =========================================================
+       UPDATE LOG — VERSION 2.2 R2 COLOR UPDATE
+
+       Changed:
+       - All colors remapped to the RAYEES R2 identity:
+         Frost Midnight #2F4559 (new signature),
+         Teal Silver #A7BFC0, Champagne #D8C7B9,
+         Legacy Midnight #06182A, White #FFFFFF, Black #000000
+       - Gold accents are now Teal Silver; navy is now
+         Frost Midnight (dark state) / Legacy Midnight (depth)
+       - Design tokens in :root renamed to R2 names
+
+       Preservation rule:
+       Every visual effect, interaction, link, animation,
+       responsive rule, and scroll behavior remains unchanged.
+  ========================================================== -->
 
   <!-- =========================================================
        UPDATE LOG — VERSION 2.1 SCROLL FIX
@@ -90,19 +107,20 @@
     ========================================================= */
 
     :root {
-      --ivory: #f8f5ef;
+      /* RAYEES R2 identity — main identity is
+         Frost Midnight + Teal Silver + Champagne. */
+      --frost-midnight: #2F4559;
+      --teal-silver: #A7BFC0;
+      --champagne: #D8C7B9;
 
-      --champagne: #eee4d2;
-      --champagne-light: #f8f3e9;
-      --champagne-mid: #dcc8a4;
+      --legacy-midnight: #06182A;
+      --white: #FFFFFF;
+      --black: #000000;
 
-      --navy: #07192b;
-      --navy-deep: #06182a;
-      --navy-mid: #0b2943;
-      --navy-soft: #12344f;
-
-      --gold: #b89558;
-      --gold-light: #ddc89f;
+      --glacier: #7E969A;
+      --blue-hour: #73758C;
+      --oxblood: #754F52;
+      --stone: #968A7E;
     }
 
 
@@ -134,7 +152,7 @@
 
       touch-action: pan-y;
 
-      color: var(--navy);
+      color: var(--frost-midnight);
 
       background: var(--champagne);
 
@@ -175,9 +193,9 @@
       background:
         linear-gradient(
           145deg,
-          #faf7f1 0%,
-          #eee5d6 46%,
-          #dfd0b8 100%
+          #FFFFFF 0%,
+          #D8C7B9 46%,
+          #A7BFC0 100%
         );
 
       transform: translateZ(0);
@@ -197,7 +215,7 @@
 
 
     /* =========================================================
-       NAVY OPENING LIGHT
+       FROST OPENING LIGHT
     ========================================================= */
 
     .navy-light {
@@ -214,13 +232,13 @@
         radial-gradient(
           ellipse at center,
 
-          rgba(5,25,45,.68) 0%,
+          rgba(47,69,89,.68) 0%,
 
-          rgba(13,48,77,.42) 24%,
+          rgba(47,69,89,.42) 24%,
 
-          rgba(32,82,116,.20) 46%,
+          rgba(126,150,154,.20) 46%,
 
-          rgba(46,96,130,.07) 60%,
+          rgba(167,191,192,.07) 60%,
 
           transparent 76%
         );
@@ -237,7 +255,7 @@
 
 
     /* =========================================================
-       STEEL BLUE REFLECTION
+       TEAL SILVER REFLECTION
     ========================================================= */
 
     .blue-light {
@@ -254,11 +272,11 @@
         radial-gradient(
           ellipse at center,
 
-          rgba(64,117,156,.34),
+          rgba(126,150,154,.34),
 
-          rgba(78,128,164,.16) 40%,
+          rgba(167,191,192,.16) 40%,
 
-          rgba(105,148,176,.05) 58%,
+          rgba(167,191,192,.05) 58%,
 
           transparent 74%
         );
@@ -292,9 +310,9 @@
         radial-gradient(
           ellipse at center,
 
-          rgba(232,211,172,.58),
+          rgba(216,199,185,.58),
 
-          rgba(211,181,127,.22) 38%,
+          rgba(216,199,185,.22) 38%,
 
           transparent 72%
         );
@@ -311,7 +329,7 @@
 
 
     /* =========================================================
-       GOLD LIGHT
+       TEAL SILVER LIGHT
     ========================================================= */
 
     .gold-light {
@@ -328,9 +346,9 @@
         radial-gradient(
           ellipse at center,
 
-          rgba(181,137,70,.30),
+          rgba(167,191,192,.30),
 
-          rgba(199,163,101,.11) 40%,
+          rgba(126,150,154,.11) 40%,
 
           transparent 72%
         );
@@ -489,7 +507,7 @@
 
           rgba(255,255,255,.16) 35%,
 
-          rgba(246,242,234,.21) 65%,
+          rgba(255,255,255,.21) 65%,
 
           rgba(255,255,255,.29)
         );
@@ -524,7 +542,7 @@
 
           transparent 28%,
 
-          rgba(218,200,164,.08) 50%,
+          rgba(216,199,185,.08) 50%,
 
           transparent 70%,
 
@@ -555,13 +573,13 @@
         linear-gradient(
           145deg,
 
-          #123957 0%,
+          #2F4559 0%,
 
-          #0a2943 34%,
+          #2F4559 34%,
 
-          #071d32 65%,
+          #06182A 65%,
 
-          #051524 100%
+          #06182A 100%
         );
 
       will-change: opacity;
@@ -585,9 +603,9 @@
         radial-gradient(
           ellipse,
 
-          rgba(66,126,166,.32),
+          rgba(126,150,154,.32),
 
-          rgba(32,79,112,.13) 42%,
+          rgba(47,69,89,.13) 42%,
 
           transparent 72%
         );
@@ -625,11 +643,11 @@
         radial-gradient(
           ellipse,
 
-          rgba(238,220,184,.38) 0%,
+          rgba(216,199,185,.38) 0%,
 
-          rgba(216,195,154,.24) 25%,
+          rgba(216,199,185,.24) 25%,
 
-          rgba(193,153,86,.10) 48%,
+          rgba(216,199,185,.10) 48%,
 
           transparent 74%
         );
@@ -666,7 +684,7 @@
 
           rgba(6,24,42,.07),
 
-          rgba(221,200,159,.015)
+          rgba(216,199,185,.015)
         );
 
       pointer-events: none;
@@ -675,7 +693,7 @@
 
 
     /* =========================================================
-       GOLD TRANSITION
+       TEAL SILVER TRANSITION
     ========================================================= */
 
     .gold-sweep {
@@ -697,13 +715,13 @@
 
           transparent 25%,
 
-          rgba(221,200,159,0) 36%,
+          rgba(167,191,192,0) 36%,
 
-          rgba(221,200,159,.09) 44%,
+          rgba(167,191,192,.09) 44%,
 
-          rgba(221,200,159,.38) 50%,
+          rgba(167,191,192,.38) 50%,
 
-          rgba(184,149,88,.12) 57%,
+          rgba(126,150,154,.12) 57%,
 
           transparent 70%
         );
@@ -739,18 +757,18 @@
 
           transparent,
 
-          rgba(221,200,159,.10),
+          rgba(167,191,192,.10),
 
-          rgba(235,214,174,.92),
+          rgba(167,191,192,.92),
 
-          rgba(184,149,88,.28),
+          rgba(126,150,154,.28),
 
           transparent
         );
 
       box-shadow:
         0 0 30px
-        rgba(221,200,159,.30);
+        rgba(167,191,192,.30);
 
       transform:
         rotate(-9deg)
@@ -823,9 +841,9 @@
           var(--logo-b)
         );
 
-      --logo-r: 7;
-      --logo-g: 25;
-      --logo-b: 43;
+      --logo-r: 47;
+      --logo-g: 69;
+      --logo-b: 89;
 
       -webkit-mask:
         url("AR_mark_navy.svg")
@@ -977,7 +995,7 @@
           0
         );
 
-      color: var(--navy);
+      color: var(--frost-midnight);
     }
 
 
@@ -993,7 +1011,7 @@
           0
         );
 
-      color: var(--navy);
+      color: var(--frost-midnight);
     }
 
 
@@ -1039,7 +1057,7 @@
 
     .scroll-label {
       color:
-        rgba(7,25,43,.76);
+        rgba(47,69,89,.76);
 
       font-family:
         "Iowan Old Style",
@@ -1078,9 +1096,9 @@
         linear-gradient(
           to bottom,
 
-          rgba(7,25,43,.38),
+          rgba(47,69,89,.38),
 
-          rgba(7,25,43,.07)
+          rgba(47,69,89,.07)
         );
 
       transform-origin:
@@ -1093,7 +1111,7 @@
 
 
 
-    /* Moving gold/champagne reflection */
+    /* Moving teal silver / champagne reflection */
 
     .scroll-energy {
       position: absolute;
@@ -1110,9 +1128,9 @@
 
           transparent,
 
-          rgba(184,149,88,.95),
+          rgba(167,191,192,.95),
 
-          rgba(221,200,159,.92),
+          rgba(216,199,185,.92),
 
           transparent
         );
@@ -1225,11 +1243,11 @@
 
       border-radius: 50%;
 
-      color: #eee5d5;
+      color: #D8C7B9;
 
       border:
         1px solid
-        rgba(221,200,159,.28);
+        rgba(216,199,185,.28);
 
       background:
         linear-gradient(
@@ -1295,15 +1313,15 @@
       .social:hover .social-surface {
         transform: scale(1.07);
 
-        color: var(--navy-deep);
+        color: var(--legacy-midnight);
 
         background:
           linear-gradient(
             145deg,
 
-            rgba(248,243,233,.98),
+            rgba(255,255,255,.98),
 
-            rgba(238,228,210,.90)
+            rgba(216,199,185,.90)
           );
 
         border-color: rgba(255,255,255,.75);
@@ -1313,10 +1331,10 @@
           rgba(255,255,255,.95),
 
           0 15px 44px
-          rgba(4,20,33,.18),
+          rgba(6,24,42,.18),
 
           0 0 0 1px
-          rgba(184,149,88,.06);
+          rgba(167,191,192,.06);
       }
 
 
@@ -1330,7 +1348,7 @@
     .social:active .social-surface {
       transform: scale(.96);
 
-      color: var(--navy-deep);
+      color: var(--legacy-midnight);
 
       background: var(--champagne);
     }
@@ -1761,7 +1779,7 @@
             135deg,
             rgba(255,255,255,.17),
             rgba(255,255,255,.045) 42%,
-            rgba(221,200,159,.04)
+            rgba(216,199,185,.04)
           );
       }
 
@@ -1800,7 +1818,7 @@
 
       .glass-veil {
         background:
-          rgba(248,245,239,.20);
+          rgba(255,255,255,.20);
       }
 
 
@@ -1834,11 +1852,11 @@
           radial-gradient(
             ellipse,
 
-            rgba(238,220,184,.42) 0%,
+            rgba(216,199,185,.42) 0%,
 
-            rgba(216,195,154,.27) 27%,
+            rgba(216,199,185,.27) 27%,
 
-            rgba(193,153,86,.11) 48%,
+            rgba(216,199,185,.11) 48%,
 
             transparent 74%
           );
@@ -2681,16 +2699,16 @@
         ================================================= */
 
         const start = {
-          r: 7,
-          g: 25,
-          b: 43
+          r: 47,
+          g: 69,
+          b: 89
         };
 
 
         const end = {
-          r: 238,
-          g: 229,
-          b: 213
+          r: 216,
+          g: 199,
+          b: 185
         };
 
 
@@ -2767,7 +2785,7 @@
 
 
         /* =================================================
-           GOLD REFLECTION
+           TEAL SILVER REFLECTION
         ================================================= */
 
         const reflection =
@@ -2905,7 +2923,7 @@
 
           themeColor.setAttribute(
             "content",
-            "#07192b"
+            "#2F4559"
           );
 
         }
@@ -2914,7 +2932,7 @@
 
           themeColor.setAttribute(
             "content",
-            "#eee6d8"
+            "#D8C7B9"
           );
 
         }
