@@ -1,0 +1,17 @@
+{
+  "name": "കുടുംബ ക്വിസ് — Family Quiz",
+  "short_name": "കുടുംബ ക്വിസ്",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfbf7",
+  "theme_color": "#2F4559",
+  "icons": [
+    {
+      "src": "/AR_mark_navy_1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
