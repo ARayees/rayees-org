@@ -25,11 +25,12 @@
   </div>
 </header>
 
-<!-- Family quiz entry: one big button at the top, Malayalam only. -->
+<!-- Family quiz entry: one big button at the top. Follows the language
+     toggle like everything else: all Malayalam, or all English. -->
 <div class="quiz-bar" id="quizBar">
   <button id="quizStart" class="quiz-start-btn" type="button">
-    <span class="quiz-start-title">കുടുംബ ക്വിസ്</span>
-    <span class="quiz-start-sub">കുടുംബത്തെക്കുറിച്ച് ചോദ്യങ്ങൾ — കളിക്കൂ!</span>
+    <span class="quiz-start-title" data-ml="കുടുംബ ക്വിസ്" data-en="Family Quiz">കുടുംബ ക്വിസ്</span>
+    <span class="quiz-start-sub" data-ml="കുടുംബത്തെക്കുറിച്ച് ചോദ്യങ്ങൾ — കളിക്കൂ!" data-en="Questions about the family — play!">കുടുംബത്തെക്കുറിച്ച് ചോദ്യങ്ങൾ — കളിക്കൂ!</span>
   </button>
 </div>
 
@@ -53,21 +54,20 @@
 </main>
 
 <main id="quiz" hidden>
-  <button id="quizExit" class="quiz-exit" type="button">← പത്രത്തിലേക്ക് മടങ്ങുക</button>
-  <h1 class="page-title quiz-title">കുടുംബ ക്വിസ്</h1>
+  <button id="quizExit" class="quiz-exit" type="button" data-ml="← പത്രത്തിലേക്ക് മടങ്ങുക" data-en="← Back to the paper">← പത്രത്തിലേക്ക് മടങ്ങുക</button>
+  <h1 class="page-title quiz-title" data-ml="കുടുംബ ക്വിസ്" data-en="Family Quiz">കുടുംബ ക്വിസ്</h1>
   <div id="quizPlay">
     <div class="quiz-progress" id="quizProgress"></div>
     <div class="quiz-question" id="quizQuestion"></div>
-    <div class="quiz-question-en" id="quizQuestionEn"></div>
     <div class="quiz-options" id="quizOptions"></div>
     <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
   </div>
   <div id="quizEnd" hidden>
-    <div class="quiz-end-title">നന്നായി! 🎉</div>
+    <div class="quiz-end-title" data-ml="നന്നായി! 🎉" data-en="Well done! 🎉">നന്നായി! 🎉</div>
     <div class="quiz-end-score" id="quizEndScore"></div>
     <div class="quiz-end-note" id="quizEndNote"></div>
-    <button id="quizAgain" class="nav-btn quiz-big-btn" type="button">വീണ്ടും കളിക്കൂ</button>
-    <button id="quizBack" class="nav-btn back-btn quiz-big-btn" type="button">പത്രത്തിലേക്ക് മടങ്ങുക</button>
+    <button id="quizAgain" class="nav-btn quiz-big-btn" type="button" data-ml="വീണ്ടും കളിക്കൂ" data-en="Play again">വീണ്ടും കളിക്കൂ</button>
+    <button id="quizBack" class="nav-btn back-btn quiz-big-btn" type="button" data-ml="പത്രത്തിലേക്ക് മടങ്ങുക" data-en="Back to the paper">പത്രത്തിലേക്ക് മടങ്ങുക</button>
   </div>
 </main>
 
