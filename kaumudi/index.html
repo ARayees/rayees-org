@@ -25,6 +25,14 @@
   </div>
 </header>
 
+<!-- Family quiz entry: one big button at the top, Malayalam only. -->
+<div class="quiz-bar" id="quizBar">
+  <button id="quizStart" class="quiz-start-btn" type="button">
+    <span class="quiz-start-title">കുടുംബ ക്വിസ്</span>
+    <span class="quiz-start-sub">കുടുംബത്തെക്കുറിച്ച് ചോദ്യങ്ങൾ — കളിക്കൂ!</span>
+  </button>
+</div>
+
 <main id="viewer">
   <h1 class="page-title" id="pageTitle"></h1>
   <div class="page-wrap" id="pageWrap">
@@ -44,7 +52,27 @@
   <button id="backBtn" class="nav-btn back-btn" type="button" data-ml="← തിരികെ" data-en="← Back">← തിരികെ</button>
 </main>
 
+<main id="quiz" hidden>
+  <button id="quizExit" class="quiz-exit" type="button">← പത്രത്തിലേക്ക് മടങ്ങുക</button>
+  <h1 class="page-title quiz-title">കുടുംബ ക്വിസ്</h1>
+  <div id="quizPlay">
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div class="quiz-question-en" id="quizQuestionEn"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+  </div>
+  <div id="quizEnd" hidden>
+    <div class="quiz-end-title">നന്നായി! 🎉</div>
+    <div class="quiz-end-score" id="quizEndScore"></div>
+    <div class="quiz-end-note" id="quizEndNote"></div>
+    <button id="quizAgain" class="nav-btn quiz-big-btn" type="button">വീണ്ടും കളിക്കൂ</button>
+    <button id="quizBack" class="nav-btn back-btn quiz-big-btn" type="button">പത്രത്തിലേക്ക് മടങ്ങുക</button>
+  </div>
+</main>
+
 <footer class="credit" data-ml="നിങ്ങളുടെ പ്രിയപ്പെട്ട പേരക്കുട്ടി അബ്ദുള്ള — എല്ലാ ദിവസവും നിങ്ങൾക്കായി പുതുക്കുന്നു" data-en="Updated daily for you by your favorite grandson, Abdullah">നിങ്ങളുടെ പ്രിയപ്പെട്ട പേരക്കുട്ടി അബ്ദുള്ള — എല്ലാ ദിവസവും നിങ്ങൾക്കായി പുതുക്കുന്നു</footer>
 <script src="./app.js"></script>
+<script src="./quiz.js"></script>
 </body>
 </html>
