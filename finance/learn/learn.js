@@ -589,9 +589,51 @@ LESSONS.push(
 }
 );
 
+
+LESSONS.push(
+{
+  id: 'hsa', title: 'HSA (Health Savings Account)', category: 'Workplace & health', accent: '#7e969a',
+  summary: 'Tax-advantaged savings for eligible medical costs.',
+  lede: `An HSA is a savings and investment account built for qualified healthcare expenses—paired only with an HSA-eligible high-deductible health plan (HDHP).`,
+  def: `A Health Savings Account (HSA) is a tax-advantaged account funded with pre-tax dollars (or tax-deductible contributions if funded outside payroll). Funds generally roll over from year to year with no “use it or lose it” deadline, can be invested once above a plan’s cash threshold, and can be withdrawn tax-free for qualified medical expenses. Eligibility and annual contribution limits are set by the IRS and change over time.`,
+  why: `Unlike a Flexible Spending Account (FSA), an HSA stays with you even if you change jobs or health plans. That makes it useful both for near-term medical bills (like prescriptions, copays, or dental care) and as a long-term health reserve if you keep it funded and invested.`,
+  example: `<p>Illustrative example: contributing <b>$1,200 a year</b> ($100/month) into an HSA at an assumed <b>22% federal marginal tax rate</b>:</p>
+  <table class="worked"><caption>Tax savings illustration (federal income tax only)</caption>
+  <tr><th>Item</th><th>How it is calculated</th><th>Amount</th></tr>
+  <tr><td>Annual contribution</td><td>$100 × 12 months</td><td>$1,200</td></tr>
+  <tr><td>Estimated federal tax avoided</td><td>$1,200 × 22%</td><td>$264</td></tr>
+  <tr class="total"><td>Net out-of-pocket cost</td><td>$1,200 − $264</td><td>$936</td></tr></table>
+  <p class="arith">Check: payroll contributions may also avoid Social Security and Medicare taxes in many employer plans; state tax treatment varies (some states tax HSA contributions). Check IRS rules for current-year limits and HDHP eligibility.</p>`,
+  mistake: `Assuming any health plan qualifies for an HSA. Only specific IRS-defined high-deductible health plans qualify—and using HSA funds for non-qualified expenses before age 65 generally triggers income tax plus a 20% penalty.`,
+  try: `During open enrollment, check whether your health plan is officially marked “HSA-eligible,” note your deductible and out-of-pocket maximum, and check whether your employer adds any seed contribution to the account.`,
+  sources: [SOURCES.irs],
+  tool: { slug: 'savings', label: 'Model a savings goal' },
+  widget: null
+},
+{
+  id: 'fsa', title: 'FSA (Flexible Spending Account)', category: 'Workplace & health', accent: '#7e969a',
+  summary: 'Employer account for yearly health or care expenses.',
+  lede: `An FSA lets you set aside pre-tax money through your paycheck for predictable, near-term healthcare or dependent-care expenses—usually within a single plan year.`,
+  def: `A Flexible Spending Account (FSA) is an employer-sponsored benefit funded through payroll deductions before income and payroll taxes. There are two common types: a Health Care FSA (for eligible medical, dental, and vision costs) and a Dependent Care FSA (for eligible childcare or dependent-care expenses). Most FSAs have a “use it or lose it” rule, though employers may allow either a small carryover amount or a short grace period.`,
+  why: `Because money goes in before taxes, an FSA works like a built-in discount on costs you already expect—glasses, prescriptions, copays, or daycare. The trade-off is that over-contributing can mean forfeiting unused dollars at the end of the plan year.`,
+  example: `<p>Illustrative example: you expect <b>$800</b> in eligible dental, vision, and copay costs next year and your federal income tax rate is <b>22%</b>:</p>
+  <table class="worked"><caption>Paying with after-tax cash vs. an FSA</caption>
+  <tr><th>Method</th><th>Pre-tax pay needed</th><th>Federal tax savings</th></tr>
+  <tr><td>After-tax checking account</td><td>$1,026 (before 22% federal tax)</td><td>$0</td></tr>
+  <tr><td>Pre-tax Health Care FSA</td><td>$800</td><td>$226</td></tr>
+  <tr class="total"><td>Estimated savings</td><td></td><td>$226</td></tr></table>
+  <p class="arith">Check: $800 ÷ (1 − 0.22) ≈ $1,025.64. Only contribute what you reasonably expect to spend during the plan year, since remaining balances above any employer carryover/grace rule are forfeited.</p>`,
+  mistake: `Treating an FSA like a long-term savings account or forgetting your plan’s exact deadline. Check whether your employer offers a grace period (often up to 2½ months) or a limited IRS-capped carryover before choosing your annual election.`,
+  try: `Add up last year’s predictable copays, prescriptions, contacts/glasses, and dental visits. Use a conservative estimate if you elect an FSA during open enrollment.`,
+  sources: [SOURCES.irs],
+  tool: { slug: 'savings', label: 'Model a savings goal' },
+  widget: null
+}
+);
+
 /* ---------- single authoritative state ---------- */
 const state = { id: DEFAULT_ID };
-const CATEGORIES = ['All', 'Foundation', 'Credit', 'Investing', 'Economy', 'Retirement'];
+const CATEGORIES = ['All', 'Foundation', 'Credit', 'Investing', 'Economy', 'Retirement', 'Workplace & health'];
 let activeCategory = 'All';
 let searchQuery = '';
 
@@ -740,9 +782,10 @@ if (lessonSearchInput) {
 const initial = hashId();
 if (initial) {
   state.id = initial;
-} else if (window.location.hash) {
+} else if (window.location.hash && window.location.hash !== '#quiz' && window.location.hash !== '#library') {
   /* Unknown hash on load: repair it once, without adding a history entry. */
   history.replaceState(null, '', '#' + DEFAULT_ID);
   state.id = DEFAULT_ID;
 }
+window.selectLesson = selectLesson;
 renderAll();

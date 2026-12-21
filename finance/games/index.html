@@ -1,9 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F4559"><title>Play — Financial Literacy</title><link rel="icon" href="../assets/favicon.ico"><script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script><link rel="stylesheet" href="../styles.css?v=42"><link rel="stylesheet" href="games.css?v=30"></head>
-<body><header class="topbar"><div class="topbar-inner"><a class="top-logo" href="../" aria-label="Financial Literacy home"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><nav aria-label="Primary navigation"><a class="nav-learn" href="../learn/">Learn</a><a class="nav-quiz" href="../?quiz=open">Quiz</a><a class="nav-play" href="./">Play</a><a class="nav-tools" href="../tools/">Tools</a><button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button><button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button></nav></div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F4559"><title>Games — Financial Literacy</title><link rel="icon" href="../assets/favicon.ico"><script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script><link rel="stylesheet" href="../styles.css?v=43"><link rel="stylesheet" href="games.css?v=30"><link rel="stylesheet" href="extra-games.css?v=1"></head>
+<body><header class="topbar"><div class="topbar-inner"><a class="top-logo" href="../" aria-label="Financial Literacy home"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><nav aria-label="Primary navigation"><a class="nav-home" href="../">Home</a><a class="nav-learn" href="../learn/">Learn</a><a class="nav-course" href="../course/"><span class="nav-course-label-long">College Student Course</span><span class="nav-course-label-short">Course</span></a><a class="nav-play" href="./" aria-current="page">Games</a><a class="nav-tools" href="../tools/">Tools</a><button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button><button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button></nav></div></header>
 <main class="page-main game-main">
-<section class="page-hero page-width game-hero"><div><span class="page-kicker">Make the next move</span><h1>Decision lab</h1><p>Seven decisions, one year, no hidden points. Every choice moves the meters — and you see exactly how.</p></div></section>
+<section class="page-hero page-width game-hero"><div><span class="page-kicker">Make the next move</span><h1>Games</h1><p>Four interactive financial scenarios. Every choice shows the trade-offs, math, and reasoning — all fictional and illustrative.</p></div></section>
 <section class="subpage-section page-width game-section">
 
+<div class="games-hub-nav" role="tablist" aria-label="Choose a game">
+  <button type="button" class="game-hub-tab" role="tab" data-game="decision-lab" aria-selected="true"><span>Game 1</span><strong>Decision Lab</strong><small>Seven household decisions over one year with cash, debt, and stability meters.</small></button>
+  <button type="button" class="game-hub-tab" role="tab" data-game="credit-card" aria-selected="false" tabindex="-1"><span>Game 2</span><strong>Build Your First Credit Card</strong><small>Pick a fictional card, shop, review a statement, and compare payment choices.</small></button>
+  <button type="button" class="game-hub-tab" role="tab" data-game="life-sim" aria-selected="false" tabindex="-1"><span>Game 3</span><strong>Money Life Simulator</strong><small>Guide a fictional profile through six months of everyday financial trade-offs.</small></button>
+  <button type="button" class="game-hub-tab" role="tab" data-game="costs-more" aria-selected="false" tabindex="-1"><span>Game 4</span><strong>Which Choice Costs More?</strong><small>Compare everyday offers side by side and see the real total cost.</small></button>
+</div>
+<div id="panel-decision-lab">
 <div class="game-onboarding" id="game-onboarding">
   <p class="game-kicker">Before you play — how this works</p>
   <h2>A year of money decisions, in seven moves.</h2>
@@ -85,5 +92,30 @@
   </div>
 </div>
 
+</div>
+<div id="panel-credit-card" class="hidden">
+  <div class="eg-panel">
+    <span class="page-kicker">Interactive card scenario</span>
+    <h2>Build Your First Credit Card</h2>
+    <p class="eg-intro">Choose a fictional card design, toggle monthly purchases, review a sample statement, and compare what happens when you pay the minimum, half, or the full balance.</p>
+    <div id="cc-game-root"></div>
+  </div>
+</div>
+<div id="panel-life-sim" class="hidden">
+  <div class="eg-panel">
+    <span class="page-kicker">Six-month scenario</span>
+    <h2>Money Life Simulator</h2>
+    <p class="eg-intro">Pick a fictional character profile with income, credit history, and core expenses. Make monthly decisions and see how trade-offs shape their cash buffer, debt, and monthly margin.</p>
+    <div id="ls-game-root"></div>
+  </div>
+</div>
+<div id="panel-costs-more" class="hidden">
+  <div class="eg-panel">
+    <span class="page-kicker">Total-cost comparison</span>
+    <h2>Which Choice Costs More?</h2>
+    <p class="eg-intro">Monthly payments and small percentages can hide real costs. Pick an option in each everyday scenario to reveal the side-by-side math and reasoning.</p>
+    <div id="wc-game-root"></div>
+  </div>
+</div>
 </section></main>
-<footer class="site-footer"><a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p></footer><script src="../theme.js?v=4"></script><script src="games.js?v=30"></script></body></html>
+<footer class="site-footer"><a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p></footer><script src="../theme.js?v=7"></script><script src="games.js?v=30"></script><script src="extra-games.js?v=1"></script></body></html>

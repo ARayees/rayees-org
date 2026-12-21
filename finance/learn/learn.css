@@ -144,3 +144,77 @@ html[data-theme="light"] .mini-fields input, html[data-theme="light"] .mini-fiel
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* --- Embedded Knowledge Quiz (Learn page) --- */
+.learn-quiz-section { padding-top: 44px; scroll-margin-top: 72px; }
+.learn-quiz-card {
+  padding: clamp(24px, 3.6vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--navy-raised) 62%, var(--navy));
+}
+.learn-quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.learn-quiz-head h2 { margin: 0 0 10px; font: 400 clamp(2rem, 3.8vw, 3.2rem)/1.05 Didot, "Bodoni 72", Georgia, serif; letter-spacing: -.035em; }
+.learn-quiz-sub { max-width: 64ch; margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.learn-quiz-meta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.learn-quiz-start {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--quiz-accent);
+  border-radius: 999px;
+  background: var(--quiz-accent);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 760;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.learn-quiz-start:hover, .learn-quiz-start:focus-visible { background: var(--teal-silver); border-color: var(--teal-silver); color: var(--legacy-midnight); transform: translateY(-2px); }
+.learn-quiz-skip { color: var(--muted); font-size: .88rem; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.learn-quiz-skip:hover, .learn-quiz-skip:focus-visible { color: var(--gold); border-color: var(--gold); }
+
+.inline-quiz-panel { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.inline-quiz-panel .progress { margin: 14px 0 24px; }
+.iq-topic-badge { margin: 0 0 10px; color: var(--gold); font-size: .72rem; font-weight: 760; letter-spacing: .11em; text-transform: uppercase; }
+.inline-quiz-panel h3 { margin: 0 0 22px; max-width: 780px; font: 400 clamp(1.45rem, 2.6vw, 2.2rem)/1.2 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+.inline-quiz-panel .answers { gap: 10px; }
+.inline-quiz-panel .answer { min-height: 56px; font-size: .98rem; }
+.inline-quiz-panel .quiz-action-row { min-height: 52px; margin-top: 18px; }
+
+.inline-quiz-result { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.iq-result-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin: 10px 0 26px; }
+.iq-result-score { color: var(--gold); font: 400 clamp(3rem, 6vw, 4.8rem)/1 Georgia, serif; letter-spacing: -.05em; }
+.iq-result-summary h3 { margin: 0 0 6px; font: 400 clamp(1.5rem, 2.6vw, 2.2rem)/1.12 Georgia, serif; }
+.iq-result-summary p { margin: 0; color: var(--muted); max-width: 58ch; line-height: 1.55; }
+
+.iq-topic-breakdown { display: grid; gap: 20px; }
+.iq-group h4 { margin: 0 0 10px; color: var(--gold); font-size: .72rem; font-weight: 760; letter-spacing: .11em; text-transform: uppercase; }
+.iq-topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.iq-topic-link {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--navy);
+  color: var(--champagne);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.iq-topic-link:hover, .iq-topic-link:focus-visible { border-color: var(--gold); transform: translateY(-2px); background: color-mix(in srgb, var(--gold) 12%, var(--navy)); }
+.iq-topic-link.needs-review { border-left: 3px solid var(--oxblood-r2); }
+.iq-topic-link.solid { border-left: 3px solid var(--teal-silver); }
+.iq-topic-link strong { font: 400 1.05rem Georgia, serif; }
+.iq-topic-link span { color: var(--muted); font-size: .82rem; }
+
+.iq-result-actions { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.iq-browse-link { color: var(--gold); text-decoration: none; font-size: .88rem; font-weight: 650; border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+
+.library-head { margin-bottom: 24px; }
+.library-head h2 { margin: 0 0 18px; font: 400 clamp(2rem, 3.6vw, 3rem)/1.08 Didot, "Bodoni 72", Georgia, serif; letter-spacing: -.035em; }
+.library-head .learn-search { margin-top: 0; }

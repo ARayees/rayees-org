@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F4559">
+  <meta name="description" content="FIN 101: A self-paced, independent personal finance course for college students. 10 modules, progress tracking, practice questions, and a final money plan project.">
+  <title>FIN 101: Personal Finance for College Students — Financial Literacy</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script>
+  <link rel="stylesheet" href="../styles.css?v=43">
+  <link rel="stylesheet" href="course.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="top-logo" href="../" aria-label="Financial Literacy home"><img src="../assets/AR_mark_navy_1024.png" alt=""></a>
+      <nav aria-label="Primary navigation">
+        <a class="nav-home" href="../">Home</a>
+        <a class="nav-learn" href="../learn/">Learn</a>
+        <a class="nav-course" href="./" aria-current="page"><span class="nav-course-label-long">College Student Course</span><span class="nav-course-label-short">Course</span></a>
+        <a class="nav-play" href="../games/">Games</a>
+        <a class="nav-tools" href="../tools/">Tools</a>
+        <button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="course-hero page-width">
+      <span class="page-kicker">Self-paced course · 10 modules · No account required</span>
+      <h1>FIN 101: Personal Finance for College Students</h1>
+      <p class="course-subtitle">A practical, plain-language walkthrough of the money systems students run into during college and right after graduation—from reading a paycheck to building your first money plan.</p>
+      <div class="course-disclaimer" role="note">
+        <strong>Independent educational course:</strong> This course is for self-study and general financial education only. It does <em>not</em> provide college credit, represent an accredited university course, or offer personalized financial, investment, tax, or legal advice.
+      </div>
+    </section>
+
+    <section class="course-overview page-width" aria-label="Course overview and progress">
+      <div class="course-overview-grid">
+        <article class="overview-card">
+          <h2>Course overview &amp; audience</h2>
+          <p>Designed for current college students, recent graduates, and anyone navigating early-career money decisions for the first time. No prior finance background is assumed—every key term is defined when it appears, and you can complete modules in order or jump to the topic you need most.</p>
+          <p>Each module takes about 5 to 10 minutes to read and includes a quick practice check plus links to matching lessons, games, and calculators on this site.</p>
+        </article>
+        <article class="overview-card">
+          <h2>Learning goals</h2>
+          <ul class="goals-list">
+            <li>Map your income, expenses, and cash flow clearly</li>
+            <li>Read a paycheck and understand basic bank accounts and fees</li>
+            <li>Build a realistic spending plan and start an emergency cushion</li>
+            <li>Understand credit card APR, statements, utilization, and credit reports</li>
+            <li>Compare student loan and workplace benefit basics (401(k), HSA, FSA)</li>
+            <li>Finish with a written, realistic next-step personal finance plan</li>
+          </ul>
+        </article>
+        <aside class="overview-card progress-card" aria-label="Course progress">
+          <div class="progress-card-top">
+            <span class="page-kicker">Your progress</span>
+            <strong id="course-progress-count">0 / 10 modules</strong>
+          </div>
+          <div class="course-progress-bar" role="progressbar" aria-label="Modules completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="course-progress-bar">
+            <span id="course-progress-fill"></span>
+          </div>
+          <p class="progress-note">Saved automatically in this browser—no sign-up or account needed.</p>
+          <div class="progress-actions">
+            <a class="course-cta" href="#module-1" id="course-continue-btn">Start Module 1 →</a>
+            <button type="button" class="course-reset-btn" id="course-reset-progress">Reset progress</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="course-workspace page-width" aria-label="Course syllabus and modules">
+      <div class="course-layout">
+        <aside class="course-syllabus" aria-label="Syllabus">
+          <div class="syllabus-head">
+            <h2>Syllabus</h2>
+            <span>10 modules</span>
+          </div>
+          <nav id="syllabus-nav" aria-label="Course modules"></nav>
+        </aside>
+
+        <article class="course-module-stage" id="course-module-stage" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <div class="page-width"><a class="back-link refined-back" href="../">Return home</a></div>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a>
+    <p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p>
+  </footer>
+
+  <script src="../theme.js?v=7"></script>
+  <script src="course.js?v=1"></script>
+</body>
+</html>

@@ -1,10 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F4559"><title>Learn — Financial Literacy</title><link rel="icon" href="../assets/favicon.ico"><script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script><link rel="stylesheet" href="../styles.css?v=42"><link rel="stylesheet" href="learn.css?v=30"></head>
-<body><header class="topbar"><div class="topbar-inner"><a class="top-logo" href="../" aria-label="Financial Literacy home"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><nav aria-label="Primary navigation"><a class="nav-learn" href="./">Learn</a><a class="nav-quiz" href="../?quiz=open">Quiz</a><a class="nav-play" href="../games/">Play</a><a class="nav-tools" href="../tools/">Tools</a><button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button><button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button></nav></div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2F4559"><meta name="description" content="Take a short topic quiz to find what to review, then explore 15 plain-language personal finance lessons with worked examples and interactive tools."><title>Learn — Financial Literacy</title><link rel="icon" href="../assets/favicon.ico"><script>document.documentElement.dataset.theme=localStorage.getItem('r2-theme')==='light'?'light':'dark';</script><link rel="stylesheet" href="../styles.css?v=43"><link rel="stylesheet" href="learn.css?v=31"></head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="top-logo" href="../" aria-label="Financial Literacy home"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><nav aria-label="Primary navigation"><a class="nav-home" href="../">Home</a><a class="nav-learn" href="./" aria-current="page">Learn</a><a class="nav-course" href="../course/"><span class="nav-course-label-long">College Student Course</span><span class="nav-course-label-short">Course</span></a><a class="nav-play" href="../games/">Games</a><a class="nav-tools" href="../tools/">Tools</a><button class="search-button" type="button" data-open-search aria-label="Search financial topics"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg></button><button class="theme-button" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg><svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 15.4A8 8 0 0 1 8.6 4.5 8.1 8.1 0 1 0 19.5 15.4Z"/></svg></button></nav></div></header>
 <main class="page-main">
-<section class="learn-hero page-width"><span class="page-kicker">Learn · Financial Literacy</span><h1 id="page-h1">Learn about <span class="learn-concept" id="learn-h1-concept">Compound growth</span></h1><p class="learn-intro" id="learn-intro">Thirteen ideas, explained plainly, with real numbers. Pick a topic and work through it — each one ends with something to try and the calculator that goes with it.</p><label class="learn-search"><span>Search topics</span><input id="lesson-search" type="search" placeholder="Try “credit,” “retirement,” or “inflation”" autocomplete="off"></label></section>
-<section class="subpage-section page-width learn-studio"><div class="lesson-controls" id="lesson-controls" aria-label="Topic categories"></div><div class="learn-layout"><nav class="lesson-browser" id="lesson-browser" aria-label="Financial concepts"></nav><article class="lesson-stage" id="lesson-stage" aria-live="polite" aria-labelledby="lesson-heading"></article></div></section>
+<section class="learn-hero page-width">
+  <span class="page-kicker">Learn · Financial Literacy</span>
+  <h1 id="page-h1">Learn about <span class="learn-concept" id="learn-h1-concept">Compound growth</span></h1>
+  <p class="learn-intro" id="learn-intro">Fifteen everyday ideas, explained plainly, with worked examples and interactive widgets. Start with the short topic quiz below to see which lessons might be most useful, or jump straight into the library.</p>
+</section>
+
+<section class="learn-quiz-section page-width" id="quiz" aria-labelledby="inline-quiz-title">
+  <div class="learn-quiz-card">
+    <div class="learn-quiz-head">
+      <div>
+        <span class="page-kicker">Topic check-in · Not a formal assessment</span>
+        <h2 id="inline-quiz-title">Find topics to review</h2>
+        <p class="learn-quiz-sub">Answer 15 quick multiple-choice questions to spot which everyday concepts you already feel comfortable with and which lessons below are worth a closer look. There is no grade and no judgment—just a helpful starting map.</p>
+      </div>
+      <div class="learn-quiz-meta-actions">
+        <button class="learn-quiz-start" id="inline-quiz-start" type="button">Start 15-question check-in</button>
+        <a class="learn-quiz-skip" href="#library">Skip to concept library ↓</a>
+      </div>
+    </div>
+
+    <div class="inline-quiz-panel hidden" id="inline-quiz-panel">
+      <div class="quiz-meta"><span id="iq-count">1 / 15</span><span id="iq-score">0 correct</span></div>
+      <div class="progress"><span id="iq-progress"></span></div>
+      <p class="iq-topic-badge" id="iq-topic-badge"></p>
+      <h3 id="iq-question"></h3>
+      <div class="answers" id="iq-answers"></div>
+      <div class="quiz-action-row">
+        <p id="iq-feedback" aria-live="polite"></p>
+        <button class="next-button hidden" id="iq-next" type="button">Next question</button>
+      </div>
+    </div>
+
+    <div class="inline-quiz-result hidden" id="inline-quiz-result" aria-live="polite">
+      <p class="result-label">Check-in complete</p>
+      <div class="iq-result-summary">
+        <span class="iq-result-score" id="iq-result-score"></span>
+        <div>
+          <h3 id="iq-result-title"></h3>
+          <p id="iq-result-copy"></p>
+        </div>
+      </div>
+
+      <div class="iq-topic-breakdown" id="iq-topic-breakdown"></div>
+
+      <div class="iq-result-actions">
+        <button class="line-button" id="iq-restart" type="button">Take check-in again</button>
+        <a class="iq-browse-link" href="#library">Browse all 15 lessons ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="subpage-section page-width learn-studio" id="library">
+  <div class="library-head">
+    <span class="page-kicker">Concept library</span>
+    <h2>Browse or search every lesson</h2>
+    <label class="learn-search"><span>Search topics</span><input id="lesson-search" type="search" placeholder="Try “credit,” “HSA,” “retirement,” or “inflation”" autocomplete="off"></label>
+  </div>
+  <div class="lesson-controls" id="lesson-controls" aria-label="Topic categories"></div>
+  <div class="learn-layout"><nav class="lesson-browser" id="lesson-browser" aria-label="Financial concepts"></nav><article class="lesson-stage" id="lesson-stage" aria-live="polite" aria-labelledby="lesson-heading"></article></div>
+</section>
 <div class="page-width"><a class="back-link refined-back" href="../">Return home</a></div>
-<noscript><div class="page-width noscript-list"><h2>All thirteen topics</h2><p>This page needs JavaScript for the interactive lessons. The topics are:</p><ol>
+<noscript><div class="page-width noscript-list"><h2>All fifteen topics</h2><p>This page needs JavaScript for the interactive quiz and lessons. The topics are:</p><ol>
 <li><a href="#budget">Cash-flow planning</a> — Give current income a deliberate job.</li>
 <li><a href="#saving">Saving vs. investing</a> — Match the place to the timeline.</li>
 <li><a href="#emergency-fund">Emergency fund</a> — Cash reserved for costs you did not plan.</li>
@@ -17,8 +77,14 @@
 <li><a href="#roth-ira">Roth IRA</a> — A retirement account funded with after-tax money.</li>
 <li><a href="#401k">401(k)</a> — An employer-sponsored retirement plan.</li>
 <li><a href="#529-plan">529 plan</a> — Tax-advantaged education savings.</li>
+<li><a href="#hsa">HSA (Health Savings Account)</a> — Tax-advantaged health savings paired with an eligible high-deductible plan.</li>
+<li><a href="#fsa">FSA (Flexible Spending Account)</a> — Employer-sponsored account for eligible health or dependent-care expenses.</li>
 <li><a href="#net-worth">Net worth</a> — What you own minus what you owe.</li>
-</ol><p>Enable JavaScript to read the full lessons and use the calculators.</p></div></noscript>
+</ol><p>Enable JavaScript to read the full lessons and use the quiz and widgets.</p></div></noscript>
 </main>
 <p class="sr-only" id="lesson-announcer" aria-live="polite"></p>
-<footer class="site-footer"><a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p></footer><script src="../theme.js?v=4"></script><script src="learn.js?v=32"></script></body></html>
+<footer class="site-footer"><a href="https://abdullah.rayees.org" aria-label="Visit Abdullah Rayees"><img src="../assets/AR_mark_navy_1024.png" alt=""></a><p><em>The content provided on this website is for informational and educational purposes only and does not constitute personalized financial, investment, tax, or legal advice. The author is not a registered investment advisor or financial planner. Please consult a qualified professional for guidance specific to your financial situation.</em></p></footer>
+<script src="../theme.js?v=7"></script>
+<script src="learn.js?v=33"></script>
+<script src="quiz.js?v=1"></script>
+</body></html>

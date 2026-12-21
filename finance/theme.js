@@ -21,9 +21,15 @@ document.querySelectorAll('[data-theme-toggle]').forEach(button => {
 
 syncThemeControls();
 
-// Add each new learn topic, tool, or game here to keep site-wide search complete.
+// Add each new learn topic, course module, tool, or game here to keep site-wide search complete.
 const searchTopics = [
-  ['Emergency fund', 'Learn · Saving', 'learn/#emergency-fund'],
+  ['Home', 'Navigation · Overview', './'],
+  ['Learn', 'Navigation · Quiz & concepts', 'learn/'],
+  ['College Student Course', 'FIN 101 · 10 modules', 'course/'],
+  ['Games', 'Navigation · Interactive scenarios', 'games/'],
+  ['Tools', 'Navigation · Calculators', 'tools/'],
+  ['Knowledge quiz', 'Learn · Find topics to review', 'learn/#quiz'],
+  ['Emergency fund', 'Learn · Foundation', 'learn/#emergency-fund'],
   ['Cash flow', 'Learn · Foundation', 'learn/#budget'],
   ['Net worth', 'Learn · Foundation', 'learn/#net-worth'],
   ['Saving vs. investing', 'Learn · Foundation', 'learn/#saving'],
@@ -35,15 +41,29 @@ const searchTopics = [
   ['Inflation', 'Learn · Economy', 'learn/#inflation'],
   ['Roth IRA', 'Learn · Retirement', 'learn/#roth-ira'],
   ['401(k)', 'Learn · Retirement', 'learn/#401k'],
-  ['529 plans', 'Learn · Planning', 'learn/#529-plan'],
-  ['Quiz', 'Quiz · 15 questions', '?quiz=open'],
-  ['Decision lab', 'Game · Financial decisions', 'games/'],
-  ['Compound growth', 'Tool · Investing', 'tools/'],
-  ['Credit payoff', 'Tools · Credit', 'tools/'],
-  ['Savings goal', 'Tools · Saving', 'tools/'],
-  ['Emergency fund', 'Tool · Saving', 'tools/'],
-  ['Retirement runway', 'Tools · Retirement', 'tools/'],
-  ['Debt-to-income', 'Tool · Cash flow', 'tools/']
+  ['529 plan', 'Learn · Planning', 'learn/#529-plan'],
+  ['HSA', 'Learn · Workplace & health', 'learn/#hsa'],
+  ['FSA', 'Learn · Workplace & health', 'learn/#fsa'],
+  ['Module 1: Your Money Picture', 'FIN 101 · Course', 'course/#module-1'],
+  ['Module 2: Paychecks and Banking', 'FIN 101 · Course', 'course/#module-2'],
+  ['Module 3: Spending and Saving', 'FIN 101 · Course', 'course/#module-3'],
+  ['Module 4: Credit Cards and Credit', 'FIN 101 · Course', 'course/#module-4'],
+  ['Module 5: Debt and Student Loans', 'FIN 101 · Course', 'course/#module-5'],
+  ['Module 6: Workplace Benefits', 'FIN 101 · Course', 'course/#module-6'],
+  ['Module 7: Retirement Accounts', 'FIN 101 · Course', 'course/#module-7'],
+  ['Module 8: Investing Basics', 'FIN 101 · Course', 'course/#module-8'],
+  ['Module 9: Taxes and Paperwork', 'FIN 101 · Course', 'course/#module-9'],
+  ['Module 10: Build Your First Money Plan', 'FIN 101 · Final Project', 'course/#module-10'],
+  ['Decision lab', 'Game · Financial decisions', 'games/#decision-lab'],
+  ['Build Your First Credit Card', 'Game · Statement, APR & utilization', 'games/#credit-card'],
+  ['Money Life Simulator', 'Game · 6-month trade-offs', 'games/#life-sim'],
+  ['Which Choice Costs More?', 'Game · Total cost comparison', 'games/#costs-more'],
+  ['Compound growth calculator', 'Tool · Featured', 'tools/#growth'],
+  ['Credit card payoff calculator', 'Tool · Featured', 'tools/#payoff'],
+  ['Savings goal calculator', 'Tool · Featured', 'tools/#savings'],
+  ['Emergency fund calculator', 'Tool · Saving', 'tools/#emergency'],
+  ['Retirement runway', 'Tool · Retirement', 'tools/#retirement'],
+  ['Debt-to-income', 'Tool · Cash flow', 'tools/#dti']
 ];
 
 const financeRoot = document.querySelector('.top-logo')?.href || new URL('./', window.location.href).href;
@@ -90,8 +110,8 @@ function renderSearchResults(query = '') {
     searchCompletion.innerHTML = `<span>${query}</span>${topSearchMatch[0].slice(query.length)}`;
   } else searchCompletion.textContent = '';
   searchResults.innerHTML = matches.length
-    ? matches.slice(0, 4).map(([title, category, path], index) => `<a class="search-result${index === 0 ? ' likely' : ''}" href="${new URL(path, financeRoot).href}"><strong>${title}</strong><span>${index === 0 ? 'Likely · ' : ''}${category}</span></a>`).join('')
-    : '<p class="search-empty">No matching concepts.</p>';
+    ? matches.slice(0, 6).map(([title, category, path], index) => `<a class="search-result${index === 0 ? ' likely' : ''}" href="${new URL(path, financeRoot).href}"><strong>${title}</strong><span>${index === 0 ? 'Likely · ' : ''}${category}</span></a>`).join('')
+    : '<p class="search-empty">No matching topics.</p>';
 }
 
 function openSearch() {
