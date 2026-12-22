@@ -1,17 +1,21 @@
 <!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trips</title>
+<meta name="description" content="a postcard from everywhere Abdullah has been — 23 countries, 19 states.">
+<meta property="og:title" content="Trips"><meta property="og:description" content="23 countries · 19 states · a postcard from everywhere.">
+<meta property="og:image" content="https://abdullah.rayees.org/AR_mark_navy_1024.png">
+<link rel="icon" href="https://abdullah.rayees.org/AR_mark_navy.svg">
 <style>
 :root{--mid:#06182A;--frost:#2F4559;--champ:#D8C7B9;--teal:#A7BFC0;--glacier:#7E969A;--bluehour:#73758C;--oxblood:#754F52;--stone:#968A7E;--bg:#06182A;--ink:#eee4d2;--land:#1b3049;--glass:rgba(47,69,89,.38)}
 html[data-theme=light]{--bg:#f4efe7;--ink:#2F4559;--land:#d9d2c6;--glass:rgba(255,255,255,.45)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;transition:background .4s}
 header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:6px;padding:8px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid #ffffff2b;box-shadow:0 10px 34px #0006}
 header a,header button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:none}
-header a:hover,header button:hover{background:#ffffff22;color:var(--champ)}
+header a:hover,header button:hover{background:#7E969A33;color:var(--teal)}
 header svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 22px 40px;text-align:center}
 .hero .from{font-size:clamp(26px,5vw,44px);font-weight:400;margin:0 0 22px}
-.hero .from em{font-style:normal;color:var(--teal);display:inline-block;min-width:5ch}
+.hero .from em{font-style:normal;color:var(--glacier);display:inline-block;min-width:5ch}
 html[data-theme=light] .hero .from em{color:var(--oxblood)}
-.postcard{position:relative;width:min(680px,92vw);background:radial-gradient(circle at 20% 30%,#fffdf6,#f3ead9 55%,#e9dcc4),repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 3px);background-blend-mode:multiply;padding:14px 14px 54px;border-radius:4px;box-shadow:0 30px 70px #0008;transform:rotate(-1.2deg)}
+.postcard{position:relative;transition:transform .35s ease,opacity .35s ease;will-change:transform;width:min(680px,92vw);background:radial-gradient(circle at 20% 30%,#fffdf6,#f3ead9 55%,#e9dcc4),repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 3px);background-blend-mode:multiply;padding:14px 14px 54px;border-radius:4px;box-shadow:0 30px 70px #0008;transform:rotate(-1.2deg)}
 .postcard img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .stamp{position:absolute;top:22px;right:22px;width:74px;padding:5px;background:#fffdf6;transform:rotate(4deg);box-shadow:0 4px 14px #0005;
 -webkit-mask:radial-gradient(circle 3.5px at 3.5px 3.5px,transparent 3px,#000 3.6px) -3.5px -3.5px/9px 9px;mask:radial-gradient(circle 3.5px at 3.5px 3.5px,transparent 3px,#000 3.6px) -3.5px -3.5px/9px 9px}
@@ -24,7 +28,7 @@ html[data-theme=light] .hero .from em{color:var(--oxblood)}
 html[data-theme=light] .shuffle{border-color:#2F455955}
 .shuffle:hover{border-color:var(--champ);color:var(--champ)}
 .mapsec{padding:30px 0 10px}
-#mapwrap{position:relative}#map{width:100%;height:auto;display:block;touch-action:none}
+#mapwrap{position:relative}#map{width:100%;height:auto;display:block;touch-action:pan-y}
 .country{fill:var(--land);stroke:var(--bg);stroke-width:.5;transition:filter .15s}
 .country.visited{cursor:pointer;fill:#9a5b60}
 .country.visited:hover{fill:#c07a7e;filter:drop-shadow(0 0 7px #c07a7e88)}
@@ -32,17 +36,17 @@ html[data-theme=light] .shuffle{border-color:#2F455955}
 .state.has:hover{fill:#6fbf97}
 #tip{position:absolute;pointer-events:none;background:#000c;color:#fff;padding:4px 10px;border-radius:6px;font-family:system-ui;font-size:13px;display:none;z-index:3}
 .stats{display:flex;gap:56px;padding:10px 26px 4px}
-.stats b{display:block;font-size:52px;font-weight:400;color:var(--champ);line-height:1}
+.stats b{display:block;font-size:52px;font-weight:400;color:var(--teal);line-height:1}
 html[data-theme=light] .stats b{color:var(--oxblood)}
 .stats span{font-family:system-ui;color:var(--glacier);font-size:15px}
 .toggle{display:flex;gap:8px;padding:18px 22px 6px}
 .toggle button{background:none;border:1px solid #ffffff30;color:var(--ink);border-radius:999px;padding:8px 20px;font-family:system-ui;cursor:pointer}
 html[data-theme=light] .toggle button{border-color:#2F455955}
-.toggle button.on{background:var(--champ);color:#06182A;border-color:var(--champ)}
+.toggle button.on{background:var(--glacier);color:#06182A;border-color:var(--glacier)}
 #reset{display:none}
 #panel{padding:6px 22px 26px}#panel h2{font-weight:400;font-size:30px;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.grid figure{margin:0}.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+.grid figure{margin:0;background:linear-gradient(135deg,#2F4559,#73758C);border-radius:8px;min-height:120px}.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
 .grid figcaption{font-family:system-ui;font-size:13px;color:var(--glacier);padding:5px 2px}
 #list{display:none;padding:6px 22px 26px}.cont{color:var(--glacier);font-family:system-ui;letter-spacing:.15em;text-transform:uppercase;font-size:12px;margin:20px 0 4px}
 .row{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid #ffffff1c;color:var(--ink);font:inherit;font-size:20px;padding:11px 2px;cursor:pointer;text-align:left}
@@ -56,6 +60,8 @@ footer a{color:var(--glacier);text-decoration:none}footer a:hover{color:var(--ch
 :focus-visible{outline:2px solid var(--champ);outline-offset:3px;border-radius:6px}
 .country.visited:focus,.state.has:focus{outline:none;stroke:var(--champ);stroke-width:1.6}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.page{animation:pagein .45s ease both}@keyframes pagein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.arc{fill:none;stroke:var(--glacier);stroke-width:1;stroke-dasharray:2 5;opacity:.5;pointer-events:none}
 </style></head><body>
 <header>
 <button id="btnHome" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg></button>
@@ -97,6 +103,9 @@ const STAMPS={'Italy':['it','Colosseum · Italia'],'Switzerland':['ch','Matterho
 const all=PLACES.flatMap(p=>p.photos.map(u=>({u,p})));
 const cycle=document.getElementById('cycle');let cur=null;
 function postcard(){const x=all[Math.floor(Math.random()*all.length)];cur=x;
+ const card=document.getElementById('pcard');
+ card.style.opacity='0';card.style.transform='rotate(2.5deg) translateY(14px) scale(.98)';
+ setTimeout(()=>{card.style.opacity='1';card.style.transform='rotate(-1.2deg)';},180);
  document.getElementById('pcimg').src=x.u;
  document.getElementById('pccap').innerHTML=`${x.p.name} <span>· ${x.p.state?x.p.state+', ':''}${x.p.country==='United States of America'?'USA':x.p.country}</span>`;
  cycle.textContent=x.p.name+'.';
@@ -104,6 +113,11 @@ function postcard(){const x=all[Math.floor(Math.random()*all.length)];cur=x;
  document.getElementById('stamptext').textContent=st[1];
  const c=document.getElementById('pcard');c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade');}
 postcard();
+const pcard=document.getElementById('pcard');
+pcard.addEventListener('pointermove',e=>{const r=pcard.getBoundingClientRect();
+ const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+ pcard.style.transform=`rotate(-1.2deg) perspective(900px) rotateY(${dx*7}deg) rotateX(${-dy*7}deg)`;});
+pcard.addEventListener('pointerleave',()=>pcard.style.transform='rotate(-1.2deg)');
 setInterval(()=>{if(document.getElementById('home').style.display!=='none'&&window.scrollY<innerHeight*.6)postcard();},4000);
 // theme + pages
 document.getElementById('btnTheme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';};
@@ -131,17 +145,30 @@ window.addEventListener('load',()=>setTimeout(flyHome,250));
 function syncPressed(){document.getElementById('btnGear').setAttribute('aria-pressed',open==='gear');document.getElementById('btnRecs').setAttribute('aria-pressed',open==='recs');}
 document.getElementById('btnGear').onclick=()=>{open=open==='gear'?null:'gear';page(open);syncPressed();};
 document.getElementById('btnRecs').onclick=()=>{open=open==='recs'?null:'recs';page(open);syncPressed();};
+// stats count-up
+const statsEl=document.querySelector('.stats');let counted=false;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!counted){counted=true;
+ [['statA',12,'%'],['statB',23,'']].forEach(([id,end,suf])=>{const el=document.getElementById(id);const t0=performance.now();
+  (function step(t){const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;
+   if(p<1)requestAnimationFrame(step);})(t0);});}}).observe(statsEl);
 // map
 const svg=d3.select('#map'),tip=document.getElementById('tip');
 const proj=d3.geoEqualEarth().fitSize([960,500],{type:'Sphere'}),path=d3.geoPath(proj);
 let world,us;
-svg.call(d3.zoom().scaleExtent([1,8]).translateExtent([[0,0],[960,500]]).extent([[0,0],[960,500]]).on('zoom',e=>svg.select('g').attr('transform',e.transform)));
+const zoomRef=d3.zoom().scaleExtent([1,8]).translateExtent([[0,0],[960,500]]).extent([[0,0],[960,500]]).on('zoom',e=>svg.select('g').attr('transform',e.transform));svg.call(zoomRef);
 function showPhotos(title,places){const panel=document.getElementById('panel');
  panel.innerHTML=`<h2>${title}</h2><div class="grid">${places.flatMap(p=>p.photos.map(u=>`<figure><img loading="lazy" src="${u}" alt="Photo from ${p.name}"><figcaption>${p.name}</figcaption></figure>`)).join('')}</div>`;
  panel.scrollIntoView({behavior:'smooth'});}
 function setStats(a,al,b,bl){document.getElementById('statA').textContent=a;document.getElementById('statALabel').textContent=al;document.getElementById('statB').textContent=b;document.getElementById('statBLabel').textContent=bl;}
 function drawWorld(){document.getElementById('reset').style.display='none';setStats('12%','of the world','23','countries');
- svg.html('').append('g').selectAll('path').data(topojson.feature(world,world.objects.countries).features).join('path')
+ const g=svg.html('').append('g');
+ const sf=proj([-122.4,37.8]);
+ const CENT={'Canada':[-106,56],'United Kingdom':[-2,54],'Ireland':[-8,53],'Netherlands':[5.5,52.2],'Belgium':[4.5,50.5],'Germany':[10,51],'Poland':[19,52],'Czechia':[15.5,49.8],'Slovakia':[19.5,48.7],'Austria':[14,47.6],'Hungary':[19.5,47.2],'Slovenia':[14.8,46.1],'Croatia':[16,45.3],'Italy':[12.5,42.8],'Switzerland':[8.2,46.8],'Liechtenstein':[9.5,47.2],'Turkey':[32,39],'Saudi Arabia':[45,24],'United Arab Emirates':[54,24.2],'Oman':[57,21.5],'India':[78,21],'Japan':[138,37.5],'Vatican':[12.45,41.9]};
+ Object.values(CENT).forEach(c=>{const t=proj(c);if(!t)return;
+  const mx=(sf[0]+t[0])/2,my=Math.min(sf[1],t[1])-Math.abs(t[0]-sf[0])*.22;
+  g.append('path').attr('class','arc').attr('d',`M${sf[0]},${sf[1]} Q${mx},${my} ${t[0]},${t[1]}`);});
+ g.append('circle').attr('cx',sf[0]).attr('cy',sf[1]).attr('r',3).attr('fill','#A7BFC0');
+ g.selectAll('path.country').data(topojson.feature(world,world.objects.countries).features).join('path')
  .attr('class',d=>'country'+(VISITED[d.properties.name]?' visited':''))
  .attr('fill',d=>VISITED[d.properties.name]||null).attr('d',path)
  .attr('tabindex',d=>VISITED[d.properties.name]?0:null)
@@ -153,7 +180,12 @@ function drawWorld(){document.getElementById('reset').style.display='none';setSt
   const r=svg.node().getBoundingClientRect();tip.style.left=(e.clientX-r.left+12)+'px';tip.style.top=(e.clientY-r.top+10)+'px';})
  .on('mouseleave',()=>tip.style.display='none')
  .on('click',(e,d)=>{const n=d.properties.name;if(!VISITED[n])return;
-  if(n==='United States of America')drawUS();else showPhotos(n,byCountry[n]||[]);});}
+  if(n==='United States of America'){drawUS();return;}
+  const b=path.bounds(d),w=b[1][0]-b[0][0],h=b[1][1]-b[0][1];
+  const k=Math.min(6,Math.max(1.6,420/Math.max(w,h)));
+  const cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;
+  svg.transition().duration(900).call(zoomRef.transform,d3.zoomIdentity.translate(480-k*cx,250-k*cy).scale(k));
+  setTimeout(()=>showPhotos(n,byCountry[n]||[]),650);});}
 function drawUS(){document.getElementById('reset').style.display='block';
  const n=[...VISITED_STATES].filter(x=>x!=='District of Columbia').length;setStats(Math.round(n/50*100)+'%','of the United States',n,'states');
  const feats=topojson.feature(us,us.objects.states).features;
