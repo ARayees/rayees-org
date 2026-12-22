@@ -147,7 +147,7 @@ function drawWorld(){document.getElementById('reset').style.display='none';setSt
  .on('click',(e,d)=>{const n=d.properties.name;if(!VISITED[n])return;
   if(n==='United States of America')drawUS();else showPhotos(n,byCountry[n]||[]);});}
 function drawUS(){document.getElementById('reset').style.display='block';
- const n=VISITED_STATES.size;setStats(Math.round(n/50*100)+'%','of the United States',n,'states');
+ const n=[...VISITED_STATES].filter(x=>x!=='District of Columbia').length;setStats(Math.round(n/50*100)+'%','of the United States',n,'states');
  const feats=topojson.feature(us,us.objects.states).features;
  const p2=d3.geoAlbersUsa().fitSize([960,500],{type:'FeatureCollection',features:feats});
  svg.html('').append('g').selectAll('path').data(feats).join('path')
