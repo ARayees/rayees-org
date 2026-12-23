@@ -163,11 +163,7 @@ function setStats(a,al,b,bl){document.getElementById('statA').textContent=a;docu
 function drawWorld(){document.getElementById('reset').style.display='none';setStats('12%','of the world','23','countries');
  const g=svg.html('').append('g');
  const sf=proj([-122.4,37.8]);
- const CENT={'Canada':[-106,56],'United Kingdom':[-2,54],'Ireland':[-8,53],'Netherlands':[5.5,52.2],'Belgium':[4.5,50.5],'Germany':[10,51],'Poland':[19,52],'Czechia':[15.5,49.8],'Slovakia':[19.5,48.7],'Austria':[14,47.6],'Hungary':[19.5,47.2],'Slovenia':[14.8,46.1],'Croatia':[16,45.3],'Italy':[12.5,42.8],'Switzerland':[8.2,46.8],'Liechtenstein':[9.5,47.2],'Turkey':[32,39],'Saudi Arabia':[45,24],'United Arab Emirates':[54,24.2],'Oman':[57,21.5],'India':[78,21],'Japan':[138,37.5],'Vatican':[12.45,41.9]};
- Object.values(CENT).forEach(c=>{const t=proj(c);if(!t)return;
-  const mx=(sf[0]+t[0])/2,my=Math.min(sf[1],t[1])-Math.abs(t[0]-sf[0])*.22;
-  g.append('path').attr('class','arc').attr('d',`M${sf[0]},${sf[1]} Q${mx},${my} ${t[0]},${t[1]}`);});
- g.append('circle').attr('cx',sf[0]).attr('cy',sf[1]).attr('r',3).attr('fill','#A7BFC0');
+ const CENT={'Canada':[-106,56],'United Kingdom':[-2,54],'Ireland':[-8,53],'Netherlands':[5.5,52.2],'Germany':[10,51],'Poland':[19,52],'Czechia':[15.5,49.8],'Slovakia':[19.5,48.7],'Austria':[14,47.6],'Hungary':[19.5,47.2],'Slovenia':[14.8,46.1],'Croatia':[16,45.3],'Italy':[12.5,42.8],'Switzerland':[8.2,46.8],'Liechtenstein':[9.5,47.2],'Turkey':[32,39],'Saudi Arabia':[45,24],'United Arab Emirates':[54,24.2],'Oman':[57,21.5],'India':[78,21],'Japan':[138,37.5],'Vatican':[12.45,41.9]};
  g.selectAll('path.country').data(topojson.feature(world,world.objects.countries).features).join('path')
  .attr('class',d=>'country'+(VISITED[d.properties.name]?' visited':''))
  .attr('fill',d=>VISITED[d.properties.name]||null).attr('d',path)
@@ -185,7 +181,11 @@ function drawWorld(){document.getElementById('reset').style.display='none';setSt
   const k=Math.min(6,Math.max(1.6,420/Math.max(w,h)));
   const cx=(b[0][0]+b[1][0])/2,cy=(b[0][1]+b[1][1])/2;
   svg.transition().duration(900).call(zoomRef.transform,d3.zoomIdentity.translate(480-k*cx,250-k*cy).scale(k));
-  setTimeout(()=>showPhotos(n,byCountry[n]||[]),650);});}
+  setTimeout(()=>showPhotos(n,byCountry[n]||[]),650);});
+ Object.values(CENT).forEach(c=>{const t=proj(c);if(!t)return;
+  const mx=(sf[0]+t[0])/2,my=Math.min(sf[1],t[1])-Math.abs(t[0]-sf[0])*.22;
+  g.append('path').attr('class','arc').attr('d',`M${sf[0]},${sf[1]} Q${mx},${my} ${t[0]},${t[1]}`);});
+ g.append('circle').attr('cx',sf[0]).attr('cy',sf[1]).attr('r',3).attr('fill','#A7BFC0');}
 function drawUS(){document.getElementById('reset').style.display='block';
  const n=[...VISITED_STATES].filter(x=>x!=='District of Columbia').length;setStats(Math.round(n/50*100)+'%','of the United States',n,'states');
  const feats=topojson.feature(us,us.objects.states).features;
