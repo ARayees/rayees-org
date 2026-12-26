@@ -1,7 +1,7 @@
 {
  "edition_date": "2026-12-25",
  "edition_date_ml": "25 ഡിസംബർ 2026",
- "generated_ist": "2026-12-25T07:54:55+05:30",
+ "generated_ist": "2026-12-26T07:54:52+05:30",
  "pages": [
   {
    "num": 1,
@@ -79,6 +79,13 @@
    "name_ml": "ബിസിനസ്",
    "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/25/EPR/11_BUSINESS_PGDF0660890/image.jpg",
    "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/25/EPR/11_BUSINESS_PGDF0660890/image_thumb.jpg"
+  },
+  {
+   "num": 12,
+   "name_en": "SPORTS",
+   "name_ml": "കായികം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/25/EPR/12_SPORTS_PGDF0660891/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/25/EPR/12_SPORTS_PGDF0660891/image_thumb.jpg"
   },
   {
    "num": 13,
