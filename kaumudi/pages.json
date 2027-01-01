@@ -1,182 +1,189 @@
 {
- "edition_date": "2026-12-31",
- "edition_date_ml": "31 ഡിസംബർ 2026",
- "generated_ist": "2026-12-31T07:54:53+05:30",
+ "edition_date": "2027-01-01",
+ "edition_date_ml": "1 ജനുവരി 2027",
+ "generated_ist": "2027-01-01T07:54:58+05:30",
  "pages": [
   {
    "num": 1,
-   "name_en": "FRONT PAGE",
-   "name_ml": "മുഖപേജ്",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/01_FRONT%20PAGE_PGDF0662191/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/01_FRONT%20PAGE_PGDF0662191/image_thumb.jpg"
+   "name_en": "JACKET",
+   "name_ml": "JACKET",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/01_JACKET_PGDF0662467/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/01_JACKET_PGDF0662467/image_thumb.jpg"
   },
   {
    "num": 2,
    "name_en": "FRONT PAGE",
    "name_ml": "മുഖപേജ്",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/02_FRONT%20PAGE_PGDF0662192/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/02_FRONT%20PAGE_PGDF0662192/image_thumb.jpg"
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/02_FRONT%20PAGE_PGDF0662468/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/02_FRONT%20PAGE_PGDF0662468/image_thumb.jpg"
   },
   {
    "num": 3,
-   "name_en": "GENERAL",
-   "name_ml": "പൊതുവാർത്ത",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/03_GENERAL_PGDF0662193/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/03_GENERAL_PGDF0662193/image_thumb.jpg"
+   "name_en": "FRONT PAGE",
+   "name_ml": "മുഖപേജ്",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/03_FRONT%20PAGE_PGDF0662491/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/03_FRONT%20PAGE_PGDF0662491/image_thumb.jpg"
   },
   {
    "num": 4,
    "name_en": "GENERAL",
    "name_ml": "പൊതുവാർത്ത",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/04_GENERAL_PGDF0662215/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/04_GENERAL_PGDF0662215/image_thumb.jpg"
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/04_GENERAL_PGDF0662492/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/04_GENERAL_PGDF0662492/image_thumb.jpg"
   },
   {
    "num": 5,
-   "name_en": "EDITORIAL",
-   "name_ml": "മുഖപ്രസംഗം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/05_EDITORIAL_PGDF0662194/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/05_EDITORIAL_PGDF0662194/image_thumb.jpg"
+   "name_en": "GENERAL",
+   "name_ml": "പൊതുവാർത്ത",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/05_GENERAL_PGDF0662469/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/05_GENERAL_PGDF0662469/image_thumb.jpg"
   },
   {
    "num": 6,
-   "name_en": "OPINION",
-   "name_ml": "അഭിപ്രായം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/06_OPINION_PGDF0662195/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/06_OPINION_PGDF0662195/image_thumb.jpg"
+   "name_en": "EDITORIAL",
+   "name_ml": "മുഖപ്രസംഗം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/06_EDITORIAL_PGDF0662470/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/06_EDITORIAL_PGDF0662470/image_thumb.jpg"
   },
   {
    "num": 7,
-   "name_en": "KERALA",
-   "name_ml": "കേരളം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/07_KERALA_PGDF0662196/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/07_KERALA_PGDF0662196/image_thumb.jpg"
+   "name_en": "OPINION",
+   "name_ml": "അഭിപ്രായം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/07_OPINION_PGDF0662471/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/07_OPINION_PGDF0662471/image_thumb.jpg"
   },
   {
    "num": 8,
-   "name_en": "NATIONAL",
-   "name_ml": "ദേശീയം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/08_NATIONAL_PGDF0662197/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/08_NATIONAL_PGDF0662197/image_thumb.jpg"
+   "name_en": "KERALA",
+   "name_ml": "കേരളം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/08_KERALA_PGDF0662472/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/08_KERALA_PGDF0662472/image_thumb.jpg"
   },
   {
    "num": 9,
-   "name_en": "INTERNATIONAL",
-   "name_ml": "അന്തർദേശീയം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/09_INTERNATIONAL_PGDF0662198/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/09_INTERNATIONAL_PGDF0662198/image_thumb.jpg"
+   "name_en": "NATIONAL",
+   "name_ml": "ദേശീയം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/09_NATIONAL_PGDF0662473/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/09_NATIONAL_PGDF0662473/image_thumb.jpg"
   },
   {
    "num": 10,
-   "name_en": "CRIME",
-   "name_ml": "കുറ്റകൃത്യങ്ങൾ",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/10_CRIME_PGDF0662199/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/10_CRIME_PGDF0662199/image_thumb.jpg"
+   "name_en": "INTERNATIONAL",
+   "name_ml": "അന്തർദേശീയം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/10_INTERNATIONAL_PGDF0662474/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/10_INTERNATIONAL_PGDF0662474/image_thumb.jpg"
   },
   {
    "num": 11,
-   "name_en": "CINEMA",
-   "name_ml": "സിനിമ",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/11_CINEMA_PGDF0662200/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/11_CINEMA_PGDF0662200/image_thumb.jpg"
+   "name_en": "CRIME",
+   "name_ml": "കുറ്റകൃത്യങ്ങൾ",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/11_CRIME_PGDF0662475/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/11_CRIME_PGDF0662475/image_thumb.jpg"
   },
   {
    "num": 12,
-   "name_en": "BUSINESS",
-   "name_ml": "ബിസിനസ്",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/12_BUSINESS_PGDF0662201/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/12_BUSINESS_PGDF0662201/image_thumb.jpg"
+   "name_en": "CINEMA",
+   "name_ml": "സിനിമ",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/12_CINEMA_PGDF0662476/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/12_CINEMA_PGDF0662476/image_thumb.jpg"
   },
   {
    "num": 13,
-   "name_en": "SPORTS",
-   "name_ml": "കായികം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/13_SPORTS_PGDF0662202/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/13_SPORTS_PGDF0662202/image_thumb.jpg"
+   "name_en": "BUSINESS",
+   "name_ml": "ബിസിനസ്",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/13_BUSINESS_PGDF0662477/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/13_BUSINESS_PGDF0662477/image_thumb.jpg"
   },
   {
    "num": 14,
-   "name_en": "THIRUVANANTHAPURAM",
-   "name_ml": "തിരുവനന്തപുരം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/14_THIRUVANANTHAPURAM_PGDF0662203/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/14_THIRUVANANTHAPURAM_PGDF0662203/image_thumb.jpg"
+   "name_en": "SPORTS",
+   "name_ml": "കായികം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/14_SPORTS_PGDF0662478/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/14_SPORTS_PGDF0662478/image_thumb.jpg"
   },
   {
    "num": 15,
-   "name_en": "KOLLAM",
-   "name_ml": "കൊല്ലം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/15_KOLLAM_PGDF0662204/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/15_KOLLAM_PGDF0662204/image_thumb.jpg"
+   "name_en": "THIRUVANANTHAPURAM",
+   "name_ml": "തിരുവനന്തപുരം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/15_THIRUVANANTHAPURAM_PGDF0662479/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/15_THIRUVANANTHAPURAM_PGDF0662479/image_thumb.jpg"
   },
   {
    "num": 16,
-   "name_en": "ALAPPUZHA",
-   "name_ml": "ആലപ്പുഴ",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/16_ALAPPUZHA_PGDF0662205/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/16_ALAPPUZHA_PGDF0662205/image_thumb.jpg"
+   "name_en": "KOLLAM",
+   "name_ml": "കൊല്ലം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/16_KOLLAM_PGDF0662480/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/16_KOLLAM_PGDF0662480/image_thumb.jpg"
   },
   {
    "num": 17,
-   "name_en": "PATHANAMTHITTA",
-   "name_ml": "പത്തനംതിട്ട",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/17_PATHANAMTHITTA_PGDF0662206/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/17_PATHANAMTHITTA_PGDF0662206/image_thumb.jpg"
+   "name_en": "ALAPPUZHA",
+   "name_ml": "ആലപ്പുഴ",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/17_ALAPPUZHA_PGDF0662481/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/17_ALAPPUZHA_PGDF0662481/image_thumb.jpg"
   },
   {
    "num": 18,
-   "name_en": "KOTTAYAM",
-   "name_ml": "കോട്ടയം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/18_KOTTAYAM_PGDF0662207/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/18_KOTTAYAM_PGDF0662207/image_thumb.jpg"
+   "name_en": "PATHANAMTHITTA",
+   "name_ml": "പത്തനംതിട്ട",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/18_PATHANAMTHITTA_PGDF0662482/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/18_PATHANAMTHITTA_PGDF0662482/image_thumb.jpg"
   },
   {
    "num": 19,
-   "name_en": "KOCHI",
-   "name_ml": "കൊച്ചി",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/19_KOCHI_PGDF0662208/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/19_KOCHI_PGDF0662208/image_thumb.jpg"
+   "name_en": "KOTTAYAM",
+   "name_ml": "കോട്ടയം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/19_KOTTAYAM_PGDF0662483/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/19_KOTTAYAM_PGDF0662483/image_thumb.jpg"
   },
   {
    "num": 20,
-   "name_en": "THRISSUR",
-   "name_ml": "തൃശൂർ",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/20_THRISSUR_PGDF0662209/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/20_THRISSUR_PGDF0662209/image_thumb.jpg"
+   "name_en": "KOCHI",
+   "name_ml": "കൊച്ചി",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/20_KOCHI_PGDF0662484/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/20_KOCHI_PGDF0662484/image_thumb.jpg"
   },
   {
    "num": 21,
-   "name_en": "MALAPPURAM",
-   "name_ml": "മലപ്പുറം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/21_MALAPPURAM_PGDF0662210/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/21_MALAPPURAM_PGDF0662210/image_thumb.jpg"
+   "name_en": "THRISSUR",
+   "name_ml": "തൃശൂർ",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/21_THRISSUR_PGDF0662485/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/21_THRISSUR_PGDF0662485/image_thumb.jpg"
   },
   {
    "num": 22,
-   "name_en": "KOZHIKODE",
-   "name_ml": "കോഴിക്കോട്",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/22_KOZHIKODE_PGDF0662211/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/22_KOZHIKODE_PGDF0662211/image_thumb.jpg"
+   "name_en": "MALAPPURAM",
+   "name_ml": "മലപ്പുറം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/22_MALAPPURAM_PGDF0662486/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/22_MALAPPURAM_PGDF0662486/image_thumb.jpg"
   },
   {
    "num": 23,
-   "name_en": "KANNUR",
-   "name_ml": "കണ്ണൂർ",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/23_KANNUR_PGDF0662212/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/23_KANNUR_PGDF0662212/image_thumb.jpg"
+   "name_en": "KOZHIKODE",
+   "name_ml": "കോഴിക്കോട്",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/23_KOZHIKODE_PGDF0662487/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/23_KOZHIKODE_PGDF0662487/image_thumb.jpg"
   },
   {
    "num": 24,
-   "name_en": "OBITUARY",
-   "name_ml": "ചരമം",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/24_OBITUARY_PGDF0662213/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/24_OBITUARY_PGDF0662213/image_thumb.jpg"
+   "name_en": "KANNUR",
+   "name_ml": "കണ്ണൂർ",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/24_KANNUR_PGDF0662488/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/24_KANNUR_PGDF0662488/image_thumb.jpg"
   },
   {
    "num": 25,
+   "name_en": "OBITUARY",
+   "name_ml": "ചരമം",
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/25_OBITUARY_PGDF0662489/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/25_OBITUARY_PGDF0662489/image_thumb.jpg"
+  },
+  {
+   "num": 26,
    "name_en": "BACK PAGE",
    "name_ml": "അവസാന പേജ്",
-   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/25_BACK%20PAGE_PGDF0662214/image.jpg",
-   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2026/12/31/EPR/25_BACK%20PAGE_PGDF0662214/image_thumb.jpg"
+   "image": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/26_BACK%20PAGE_PGDF0662490/image.jpg",
+   "thumb": "https://images3.keralakaumudi.com/newstrack/uploads/kkepaper/DLY/2027/01/01/EPR/26_BACK%20PAGE_PGDF0662490/image_thumb.jpg"
   }
  ]
 }
